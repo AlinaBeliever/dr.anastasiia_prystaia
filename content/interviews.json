@@ -2,15 +2,21 @@
   "items": [
     {
       "enabled": true,
-      "title": "Анастасія Пристая: про хірургію, великі гроші, три роботи, приватну медицину та принципи",
-      "source": "Оксана Желєзко | Заплати собі сама",
-      "url": "https://www.youtube.com/watch?v=ZgUXv8izj_o"
+      "title": "Що Бісить Проктологиню | 2 частина | Анастасія Пристая",
+      "source": "LUKI",
+      "url": "https://www.youtube.com/watch?v=hcRwKFZHCY0"
     },
     {
       "enabled": true,
-      "title": "Як правильно ходити в туалет? Відверта розмова з проктологом | Анастасія Пристая | Між Нами Лікарями",
-      "source": "Між Нами Лікарями",
-      "url": "https://www.youtube.com/watch?v=zvl4JwCSOd4"
+      "title": "Що Бісить Проктологиню | 1 частина | Анастасія Пристая",
+      "source": "LUKI",
+      "url": "https://www.youtube.com/watch?v=yJt_ZjERFR0"
+    },
+    {
+      "enabled": true,
+      "title": "Анастасія Пристая: про хірургію, великі гроші, три роботи, приватну медицину та принципи",
+      "source": "Оксана Желєзко | Заплати собі сама",
+      "url": "https://www.youtube.com/watch?v=ZgUXv8izj_o"
     },
     {
       "enabled": true,
@@ -23,18 +29,6 @@
       "title": "Де є розрив м'язів, жодна вправа не допоможе. Анастасія Пристая і Наталія Лелюх про пологові травми",
       "source": "Мені тільки спитати | топимо за твоє здоровʼя",
       "url": "https://www.youtube.com/watch?v=nNXCHmHjKpg"
-    },
-    {
-      "enabled": true,
-      "title": "Що Бісить Проктологиню | 2 частина | Анастасія Пристая",
-      "source": "LUKI",
-      "url": "https://www.youtube.com/watch?v=hcRwKFZHCY0"
-    },
-    {
-      "enabled": true,
-      "title": "Що Бісить Проктологиню | 1 частина | Анастасія Пристая",
-      "source": "LUKI",
-      "url": "https://www.youtube.com/watch?v=yJt_ZjERFR0"
     },
     {
       "enabled": true,
@@ -119,6 +113,12 @@
       "title": "Лікарка-проктологиня  | Незручні питання лікарю (жестовою мовою)",
       "source": "Надія для Глухих",
       "url": "https://www.youtube.com/watch?v=VHSLlrE6GU4"
+    },
+    {
+      "enabled": true,
+      "title": "Як правильно ходити в туалет? Відверта розмова з проктологом | Анастасія Пристая | Між Нами Лікарями",
+      "source": "Між Нами Лікарями",
+      "url": "https://www.youtube.com/watch?v=zvl4JwCSOd4"
     }
   ]
 }

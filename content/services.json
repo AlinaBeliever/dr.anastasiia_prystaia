@@ -2,9 +2,15 @@
   "items": [
     {
       "enabled": true,
-      "title": "Очна консультація",
+      "title": "Очна консультація (первинна)",
       "note": "OLYMED, Київ",
-      "price": "[ЦІНА: уточнити]"
+      "price": "2500 грн"
+    },
+    {
+      "enabled": true,
+      "title": "Очна консультація (повторна)",
+      "note": "OLYMED, Київ",
+      "price": "1600 грн"
     },
     {
       "enabled": true,

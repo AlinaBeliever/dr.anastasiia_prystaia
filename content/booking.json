@@ -24,6 +24,6 @@
     "telegram": "prystaia_online"
   },
   "waitlist": {
-    "enabled": true
+    "enabled": false
   }
 }

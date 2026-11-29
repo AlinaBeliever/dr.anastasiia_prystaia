@@ -27,6 +27,16 @@
     window.matchMedia("(min-width: 900px)").addEventListener("change", (e) => { if (e.matches) setOpen(false); });
   }
 
+  // ---------- «Записатись»: одразу перекидає до блоку запису, без прокручування ----------
+  d.addEventListener("click", (e) => {
+    const a = e.target.closest && e.target.closest('a[href$="#zapys"]');
+    const target = d.getElementById("zapys");
+    if (!a || !target || a.pathname !== location.pathname) return;
+    e.preventDefault();
+    target.scrollIntoView({ behavior: "instant", block: "start" });
+    history.replaceState(null, "", "#zapys");
+  });
+
   // ---------- «Маска»: слова заголовків виїжджають знизу ----------
   const split = (el) => {
     let i = 0;

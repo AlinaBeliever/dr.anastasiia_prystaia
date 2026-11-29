@@ -79,6 +79,8 @@ function header(root, cur) {
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Меню"><span></span></button>
     <nav class="nav" id="site-nav" aria-label="Основна навігація">
       <ul class="nav__list">
+        ${a(root + "#about", "Про мене", "about")}
+        ${a(root + "#operations", "Операції", "operations")}
         ${a(root + "pryyom/", "Як проходить прийом", "pryyom")}
         ${a(root + "#prepare", "Підготовка", "prepare")}
         ${a(root + "#learn", "Вебінари", "learn")}
@@ -258,6 +260,7 @@ ${A.facts.map((x) => `          <div><dt>${txt(x.title)}</dt><dd>${rich(x.text)}
       <div class="hero__meta">
         <p class="hero__where" data-reveal style="--d:.46s">Приймаю в Києві, очно та онлайн.</p>
         <p class="hero__ig" data-reveal style="--d:.5s"><a class="ig-link" href="${D.IG}" rel="noopener" target="_blank">${IG_ICON}<span class="ig-nick">@dr.anastasiia_prystaia</span></a></p>
+        <p class="hero__ig" data-reveal style="--d:.54s"><a class="ig-link" href="${D.DIARY_URL}" rel="noopener" target="_blank">${TG_ICON}<span class="ig-nick">Telegram-канал «Щоденник проктолога»</span></a> <small class="hero__tg-note">— не для слабкодухих</small></p>
       </div>
       <div class="hero__cta" data-reveal style="--d:.45s">
         <a class="btn" href="#zapys">Записатись на консультацію</a>
@@ -445,9 +448,9 @@ ${A.facts.map((x) => `          <div><dt>${txt(x.title)}</dt><dd>${rich(x.text)}
       <h2 id="ops-title" data-mask>Операції та процедури, які я <em>виконую</em></h2>
       <p>Оперую весь обсяг проктологічних втручань, але завжди по показах: метод я обираю індивідуально, під вашу ситуацію.</p>
     </div>
-    <p class="ops-lead"><strong>Маю один з найбільших досвідів лікування ректовагінальних нориць та OASIS</strong> (акушерської травми анального сфінктера).</p>
+    <p class="ops-lead"><strong>Маю один з найбільших досвідів лікування ректовагінальних нориць та OASIS</strong> (Obstetric Anal Sphincter Injuries, акушерські ушкодження анального сфінктера).</p>
     <div class="ops-grid">
-${D.OPS.map(([t, l], i) => `      <details class="ops"><summary>${t}</summary><ul>${l.map((x) => `<li>${x}</li>`).join("")}</ul></details>`).join("\n")}
+${D.OPS.map(([t, l], i) => `      <details class="ops${i === 0 ? " ops--accent" : ""}"><summary>${t}</summary><ul>${l.map((x) => `<li>${x}</li>`).join("")}</ul>${t === "Геморой" ? `<p class="ops__more">Щоб краще розумітись в проблемі геморою, запрошую переглянути лекцію — <button type="button" class="ops__link" data-wopen="w-gemoroi">вебінар «Геморой»</button>.</p>` : ""}</details>`).join("\n")}
     </div>
   </div>
 </section>
@@ -568,7 +571,9 @@ ${D.OPS.map(([t, l], i) => `      <details class="ops"><summary>${t}</summary><u
         <address>${IP.map_url ? `<a href="${esc(IP.map_url)}" target="_blank" rel="noopener">${txt(IP.address)}</a>` : txt(IP.address)}</address>
         <div class="path__phones">
           ${D.PHONES.map((p) => `<a class="tel" href="tel:${p.tel}">${PHONE}<span>${p.label}</span></a>`).join("\n          ")}
+          <a class="tel" href="${D.OLYMED_BOT}" rel="noopener" target="_blank">${TG_ICON}<span>Чат-бот клініки</span></a>
         </div>
+        <p class="note">Запис — по вказаному телефону або через чат-бот.</p>
         <p class="note"><strong>Під час запису уточніть, що вам саме до Анастасії Пристаї.</strong> Клініка працює: ${txt(D.CLINIC_HOURS)}.</p>${IP.schedule.length ? `
         <dl class="schedule">
 ${IP.schedule.map((r) => `          <div><dt>${txt(r.day)}</dt><dd>${txt(r.time)}${r.place ? `<span>${txt(r.place)}</span>` : ""}</dd></div>`).join("\n")}
@@ -751,7 +756,7 @@ function online() {
       <li data-reveal><div><h3>Оплата й анкета</h3><p>Асистент надасть рахунок ФОП (усі податки сплачуються) і посилання на анкету. Потім — посилання на Telegram.</p></div></li>
       <li data-reveal><div><h3>Спілкуємось у Telegram письмово</h3><p>Зустрічі відбуваються у форматі вільного листування. Тривалість — ${txt(ONLINE.duration)}. Я можу відповідати із затримкою — не ображайтесь, робота :)</p></div></li>
       <li data-reveal><div><h3>Після бесіди</h3><p>Уточнювальні питання можна поставити протягом 7 днів після консультації. Потім я для себе видаляю бесіду. При необхідності вас запишуть на очний огляд або операцію.</p></div></li>
-      <li data-reveal><div><h3>Складний випадок</h3><p>Якщо ваш випадок складний і потребує ретельнішого обговорення, можливий Zoom-формат. Його запропонують після анкетування.</p></div></li>
+      <li data-reveal><div><h3>Плюшка онлайну</h3><p>Якщо Вам потрібна очна консультація з приводу важкого випадку або оперативне втручання — будете записані без черги.</p></div></li>
     </ol>
   </div>
 </section>
@@ -774,7 +779,7 @@ function online() {
         <p><strong>Підходить, якщо ви:</strong></p>
         <ul class="bullets"><li>бажаєте отримати другу думку;</li><li>перебуваєте за кордоном;</li><li>вже маєте діагноз, але хочете знати про нього більше;</li><li>хочете обговорити призначене лікування.</li></ul>
         <p><strong>Не підходить:</strong></p>
-        <ul class="bullets"><li>пацієнтам, які перебувають на стаціонарному лікуванні;</li><li>якщо ситуація невідкладна (сильний різкий біль, висока температура, кровотеча, що не вщухає): тоді — 103 або 112, або приймальне відділення;</li><li>якщо вам потрібен огляд: його онлайн не замінити.</li></ul>
+        <ul class="bullets"><li>хто знаходиться в стаціонарі;</li><li>кому потрібна консультація лікаря для МСЕК, довідка в пологовий тощо;</li><li>для пацієнтів з вираженою раптовою кровотечею (діарея кров'ю, згустками).</li></ul>
       </div>
     </div>
   </div>
