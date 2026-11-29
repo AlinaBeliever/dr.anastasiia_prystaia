@@ -31,6 +31,9 @@ const TG_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stro
 const STAR_DIVIDER = `<svg class="divider" viewBox="0 0 320 40" aria-hidden="true" focusable="false"><line x1="20" y1="26" x2="80" y2="12"/><line x1="80" y1="12" x2="150" y2="28"/><line x1="150" y1="28" x2="220" y2="10"/><line x1="220" y1="10" x2="300" y2="24"/><circle cx="20" cy="26" r="3"/><circle cx="80" cy="12" r="2.5"/><circle cx="150" cy="28" r="3.5"/><circle cx="220" cy="10" r="2.5"/><circle cx="300" cy="24" r="3"/></svg>`;
 const PAGE_STARS = `<svg class="page-hero__stars" viewBox="0 0 300 200" aria-hidden="true" focusable="false"><g stroke="#e0cca9" stroke-width="1" opacity=".5"><line x1="30" y1="150" x2="90" y2="70"/><line x1="90" y1="70" x2="170" y2="100"/><line x1="170" y1="100" x2="230" y2="30"/><line x1="170" y1="100" x2="270" y2="150"/></g><g fill="#d4b574"><circle cx="30" cy="150" r="3.5"/><circle cx="90" cy="70" r="4.5"/><circle cx="170" cy="100" r="3"/><circle cx="230" cy="30" r="3.5"/><circle cx="270" cy="150" r="4"/></g></svg>`;
 
+// Підпис лікарки, оцифрований з логотипа (контури), — тонкий декор у геро
+const SIGNATURE_D = "M65.4 259.5L67.0 258.5L86.0 227.5L133.2 148.5L149.1 124.5L165.5 102.3L168.5 102.1L175.5 104.1L181.5 108.0L184.5 111.5L186.8 116.5L187.3 122.5L185.9 130.5L182.9 137.5L176.9 148.5L160.0 174.5L159.7 178.5L160.5 179.4L162.5 179.0L170.0 171.5L193.0 143.5L224.0 98.5L230.0 88.5L230.0 85.5L229.5 84.8L226.5 85.0L208.5 102.5L196.1 112.5L196.0 114.5L196.7 115.5L199.5 115.6L214.5 103.2L214.5 104.4L198.8 127.5L183.5 148.0L183.1 146.5L189.0 135.5L192.0 125.5L192.0 118.5L191.0 114.5L187.5 107.8L181.5 102.0L175.5 99.0L169.5 97.5L189.5 73.7L218.5 44.1L233.5 31.1L239.5 27.2L244.5 25.1L250.5 25.0L252.5 26.1L253.9 28.5L254.2 32.5L253.9 37.5L251.9 44.5L241.0 66.5L240.9 72.5L242.5 74.0L244.4 73.5L246.4 65.5L255.0 49.5L258.0 41.5L259.0 35.5L259.0 29.5L257.8 25.5L253.5 21.0L246.5 20.0L241.5 21.2L235.5 24.0L228.5 29.0L208.5 47.5L186.0 70.5L163.5 96.9L136.5 97.0L120.5 99.0L102.5 103.0L82.5 110.0L66.5 118.0L49.5 130.0L32.0 147.5L24.0 157.5L15.0 172.5L11.0 183.5L8.0 198.5L7.7 207.5L8.1 217.5L10.0 225.5L13.0 231.5L16.0 235.5L20.5 240.0L22.5 240.2L23.7 239.5L24.0 237.5L16.0 227.5L13.0 218.5L12.2 212.5L12.2 203.5L14.1 190.5L17.2 179.5L24.2 165.5L32.3 154.5L43.0 142.5L54.5 132.1L65.5 124.2L79.5 116.5L92.5 111.1L108.5 106.2L124.5 103.1L143.5 101.3L159.9 101.5L142.0 126.5L122.0 157.5L94.9 203.5L63.0 255.5L62.3 257.5L64.5 259.8ZM182.5 149.4L182.1 148.5L182.9 148.5ZM171.1 332.5L300.5 203.2L333.5 172.3L350.5 158.1L369.5 151.1L370.5 151.4L367.0 156.5L367.0 161.5L368.5 163.5L370.5 165.0L373.5 165.3L385.5 164.0L415.5 154.7L445.5 144.0L470.5 134.0L504.5 118.0L523.5 107.0L543.5 94.0L558.5 83.0L574.5 69.9L595.0 49.5L607.0 33.5L613.0 22.5L613.6 16.5L612.0 11.5L607.5 8.0L602.5 7.6L595.5 8.0L581.5 12.0L556.5 22.0L541.5 29.1L513.5 44.0L445.5 84.0L416.5 103.0L389.5 122.0L346.5 154.7L332.5 159.0L327.5 159.4L326.5 158.5L328.4 153.5L332.3 148.5L336.0 145.5L336.0 143.5L335.1 142.5L332.5 142.0L329.6 144.5L322.5 148.7L293.5 163.9L272.5 173.8L264.5 176.0L263.1 175.5L264.3 172.5L271.1 161.5L279.8 153.5L281.8 150.5L281.5 147.8L280.5 146.8L278.5 146.6L274.5 149.7L268.5 156.9L225.5 185.9L190.5 207.7L180.5 212.8L174.5 214.9L171.5 214.7L170.2 212.5L171.1 205.5L176.0 194.5L184.2 180.5L199.3 157.5L215.1 135.5L230.2 116.5L246.1 98.5L265.5 79.3L286.5 62.3L301.5 53.3L311.5 49.2L317.5 48.1L319.5 48.3L320.9 49.5L321.4 52.5L319.9 56.5L304.5 71.8L295.5 79.8L280.5 91.7L281.0 87.5L279.6 85.5L276.5 84.9L274.5 85.4L273.6 87.5L275.2 90.5L274.0 93.5L274.0 96.5L276.5 98.7L279.5 98.0L302.5 80.0L316.7 66.5L324.6 57.5L326.0 54.5L326.0 49.5L323.5 45.5L321.5 44.0L318.5 43.6L312.5 44.0L301.5 48.0L290.5 54.0L281.5 60.0L265.5 73.0L252.5 85.1L236.0 102.5L220.0 121.5L197.0 152.5L175.0 186.5L167.1 202.5L165.7 208.5L165.7 212.5L167.5 217.2L169.5 219.0L171.8 219.5L177.5 219.0L192.5 212.0L215.5 198.0L260.5 168.0L260.8 169.5L259.2 172.5L258.7 175.5L259.0 178.5L262.5 181.0L264.5 181.0L269.5 180.0L279.5 176.0L321.5 154.3L322.8 154.5L322.0 156.5L322.0 160.5L325.5 164.0L331.5 164.0L336.5 162.6L336.8 163.5L307.5 190.0L275.5 221.0L172.5 324.5L167.0 330.5L167.7 332.5L170.5 333.0ZM376.5 160.7L372.5 160.6L371.5 159.5L372.4 156.5L377.5 151.2L385.1 145.5L386.0 143.5L385.3 142.5L383.5 141.6L380.5 142.0L363.5 148.7L362.4 148.5L390.5 127.1L424.5 103.3L470.5 74.4L532.5 39.1L563.5 24.1L578.5 18.2L594.5 13.2L604.5 12.1L607.5 13.5L608.8 15.5L608.9 19.5L608.0 22.5L600.0 35.5L589.6 48.5L574.6 63.5L557.5 77.8L535.5 93.7L505.5 112.0L470.5 128.8L445.5 138.9L415.5 149.9L390.5 157.7L377.5 160.5ZM313.6 199.5L364.5 181.1L378.5 177.1L390.5 175.4L397.5 176.0L400.5 177.2L405.0 181.5L408.8 186.5L412.5 188.0L417.5 188.0L458.5 180.2L482.5 177.2L516.5 175.2L548.5 174.7L595.5 175.3L669.5 179.2L721.5 183.4L786.5 191.0L791.5 191.0L793.0 188.5L791.5 187.0L754.5 182.0L691.5 176.0L630.5 172.0L578.5 170.0L528.5 170.0L487.5 172.0L460.5 175.0L420.5 182.8L412.5 183.0L411.3 182.5L406.5 176.0L402.5 173.0L396.5 171.0L390.5 170.8L379.5 172.0L361.5 177.0L344.5 183.0L312.5 195.3L311.3 197.5L312.5 199.2Z";
+
 // ---------------- Спільні шматки ----------------
 function head({ root, title, desc, path: p, ld = [], noindexNote = false, ogType = "website", extraHead = "" }) {
   const url = D.SITE + p;
@@ -251,30 +254,36 @@ ${A.facts.map((x) => `          <div><dt>${txt(x.title)}</dt><dd>${rich(x.text)}
 
 <!-- 1. HERO: лист від лікарки -->
 <section class="hero" id="top" aria-labelledby="hero-title">
-  <div class="container hero__grid">
-    <figure class="hero__figure" data-reveal style="--d:.1s">
+  <div class="container hero__wrap">
+    <div class="hero__visual">
+      <svg class="hero__blob" viewBox="0 0 500 500" aria-hidden="true" focusable="false"><path d="M421 99c49 55 66 141 43 214s-90 133-170 152-170-3-219-61S7 254 31 177 117 43 197 26s175 18 224 73z"/></svg>
+      <span class="hero__dots" aria-hidden="true"><i></i><i></i><i></i></span>
       <picture>
-        <source type="image/webp" srcset="assets/img/hero-cap-640.webp 640w, assets/img/hero-cap-1080.webp 1080w" sizes="(min-width: 900px) 460px, 100vw">
-        <img src="assets/img/hero-cap-1080.webp" width="1080" height="1080" alt="Анастасія Пристая в лайм-зеленій хірургічній шапочці, синій формі та лаймових рукавичках" fetchpriority="high" decoding="async">
+        <source type="image/webp" srcset="assets/img/hero-cutout-560.webp 560w, assets/img/hero-cutout-960.webp 960w" sizes="(min-width: 900px) 48vw, 100vw">
+        <img class="hero__photo" src="assets/img/hero-cutout-960.webp" width="960" height="863" alt="Анастасія Пристая в лайм-зеленій хірургічній шапочці, синій формі та лаймових рукавичках" fetchpriority="high" decoding="async">
       </picture>
-    </figure>
+      <p class="hero__badge"><b>15</b> <span>років у проктології</span></p>
+      <figure class="hero__note">
+        <blockquote><p>Краща операція це та, яку вдалось не зробити.</p></blockquote>
+        <svg class="hero__note-line" viewBox="0 0 220 14" aria-hidden="true" focusable="false"><path d="M4 9C40 3 90 12 130 7s70-3 86 1"/></svg>
+      </figure>
+    </div>
     <div class="hero__copy">
-      <h1 id="hero-title" data-mask>Вітаю! Я Анастасія Пристая, амбасадорка нестрашної проктології</h1>
-      <p class="hero__lede" data-reveal style="--d:.2s">Консультую без&nbsp;сорому, без&nbsp;болю, комфортно та&nbsp;приватно. Чоловіків та жінок 18&nbsp;–&nbsp;100+ років.</p>
-      <ul class="hero__facts" data-reveal style="--d:.28s" aria-label="Коротко про досвід">
-        <li><span class="hero__fact-pre">Оперую весь обсяг проктологічних втручань останні</span><span class="hero__fact-main"><b>15 років</b><span class="hero__fact-cap">у проктології</span></span></li>
-        <li><span class="hero__fact-pre">виконую</span><span class="hero__fact-main"><b>300+</b><span class="hero__fact-cap">операцій на рік</span></span></li>
-        <li><span class="hero__fact-pre">але</span><span class="hero__fact-main"><b>Завжди по показах</b></span></li>
-      </ul>
-      <blockquote class="hero__quote" data-reveal style="--d:.34s"><p>Краща операція це та, яку вдалось не зробити.</p></blockquote>
-      <div class="hero__cta" data-reveal style="--d:.4s">
-        <a class="btn" href="#zapys">Записатись на консультацію</a>
+      <svg class="hero__sig" viewBox="0 0 800 341" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="${SIGNATURE_D}"/></svg>
+      <h1 id="hero-title">Вітаю! Я Анастасія Пристая, амбасадорка <mark class="mk" style="--mk-d:.2s">нестрашної</mark> проктології</h1>
+      <p class="hero__lede">Консультую без&nbsp;сорому, без&nbsp;болю, комфортно та&nbsp;приватно. Чоловіків та жінок 18&nbsp;–&nbsp;100+ років.</p>
+      <p class="hero__more">Оперую весь обсяг проктологічних втручань останні <mark class="mk" style="--mk-d:.45s">15 років</mark>, виконую <mark class="mk" style="--mk-d:.6s">300+ операцій на рік</mark>, але <mark class="mk" style="--mk-d:.75s"><strong>ЗАВЖДИ ПО ПОКАЗАХ</strong></mark>.</p>
+      <div class="hero__cta">
+        <span class="hero__cta-main">
+          <a class="btn btn--lime" href="#zapys">Записатись на консультацію</a>
+          <svg class="hero__arrow" viewBox="0 0 80 64" aria-hidden="true" focusable="false"><path d="M74 5C58 3 40 12 31 27S17 50 9 55"/><path d="M9 55l12-1M9 55l2-12"/></svg>
+        </span>
         <a class="btn btn--ghost" href="#learn">Придбати вебінари</a>
       </div>
-      <ul class="hero__chips" data-reveal style="--d:.46s" aria-label="Де мене знайти">
-        <li class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Приймаю в Києві, очно та онлайн.</li>
-        <li><a class="chip" href="${D.IG}" rel="noopener" target="_blank">${IG_ICON}@dr.anastasiia_prystaia</a></li>
-        <li><a class="chip" href="${D.DIARY_URL}" rel="noopener" target="_blank">${TG_ICON}Telegram-канал «Щоденник проктолога»<span class="chip__tag">не для слабкодухих</span></a></li>
+      <ul class="hero__contacts">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Приймаю в Києві, очно та онлайн.</li>
+        <li><a href="${D.IG}" rel="noopener" target="_blank">${IG_ICON}@dr.anastasiia_prystaia</a></li>
+        <li><a href="${D.DIARY_URL}" rel="noopener" target="_blank">${TG_ICON}Telegram-канал «Щоденник проктолога»</a> <small>— не для слабкодухих</small></li>
       </ul>
     </div>
   </div>
@@ -646,6 +655,7 @@ ${bookbar(R)}${tail(R, ["core", "scene", "interactive", "form"])}`;
       desc: "Лікар-колопроктолог Анастасія Пристая, Київ. Прийом без сорому й без сюрпризів: як проходить огляд, підготовка, ціни, запис очно в OLYMED або онлайн-бесіда.",
       path: "/",
       ld: [physician, website, faqLd],
+      extraHead: `<link rel="preload" href="assets/fonts/yeseva-one-cyrillic.woff2" as="font" type="font/woff2" crossorigin>\n`,
     }) + body
   );
 }

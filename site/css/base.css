@@ -239,8 +239,8 @@ a:hover { text-decoration-thickness: 2px; }
   border-bottom: 1px solid rgb(248 242 230 / 0.1);
   --focus: var(--lime-500);
   --accent-text: var(--lime-500);
-  --btn-bg: var(--lime-500);
-  --btn-bg-hover: var(--lime-400);
+  --btn-bg: var(--glove);
+  --btn-bg-hover: var(--glove-hover);
   --btn-text: var(--ink-900);
   --btn-dot: var(--ink-900);
 }
