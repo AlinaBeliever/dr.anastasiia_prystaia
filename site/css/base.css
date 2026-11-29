@@ -264,11 +264,7 @@ a:hover { text-decoration-thickness: 2px; }
 .logo__img { display: block; height: 3.4rem; width: auto; }
 .site-footer .logo__img { height: 4.5rem; }
 .logo:hover { text-decoration: none; }
-.hero__more { margin-top: var(--sp-4); max-width: 46rem; font-size: var(--fs-lg); line-height: 1.5; }
-.hero__more span { display: inline; }
-@media (min-width: 1280px) { .hero__more span { display: block; white-space: nowrap; } .hero__quote { white-space: nowrap; } }
 .learn-more { margin-top: var(--sp-6); text-align: center; }
-.hero__quote { margin-top: var(--sp-3); max-width: 46rem; font-family: var(--font-display); font-style: italic; font-size: var(--fs-h3); color: var(--voice); }
 .book { display: grid; grid-template-columns: auto 1fr; gap: var(--sp-5); align-items: center; padding: var(--sp-5); border: 1px solid var(--line); border-radius: var(--r-lg); margin-top: var(--sp-5); }
 .book:not(:has(.book__cover)) { grid-template-columns: 1fr; }
 .book__cover { width: 7.5rem; height: auto; border-radius: var(--r-sm); box-shadow: var(--shadow-md); }
@@ -285,8 +281,6 @@ a:hover { text-decoration-thickness: 2px; }
 .ops ul { display: grid; gap: var(--sp-2); padding-bottom: var(--sp-4); }
 .ops li { position: relative; padding-left: 1rem; color: var(--text-soft); font-size: var(--fs-sm); line-height: 1.45; }
 .ops li::before { content: ""; position: absolute; left: 0; top: .55em; width: 5px; height: 5px; border-radius: 50%; background: var(--marker, var(--voice)); background: var(--voice); }
-.hero__ig { margin-top: var(--sp-3); }
-.hero__tg-note { color: var(--text-muted); font-size: var(--fs-sm); }
 /* Операції: перший блок (ректовагінальні нориці та OASIS) виділено кольором */
 .ops--accent { background: var(--ink-800); border-color: var(--ink-800); color: var(--cream-50); }
 .ops--accent summary::after { color: var(--lime-500); }
@@ -294,7 +288,6 @@ a:hover { text-decoration-thickness: 2px; }
 .ops--accent li::before { background: var(--lime-500); }
 .ops__more { padding-bottom: var(--sp-4); font-size: var(--fs-sm); color: var(--text-soft); }
 .ops__link { padding: 0; border: 0; background: none; font: inherit; color: var(--voice); text-decoration: underline; cursor: pointer; }
-.hero__where { margin-top: var(--sp-3); font-weight: 600; }
 
 .nav { display: contents; }
 .nav__list { display: flex; gap: clamp(0.75rem, 1.3vw, 1.5rem); white-space: nowrap; align-items: center; }

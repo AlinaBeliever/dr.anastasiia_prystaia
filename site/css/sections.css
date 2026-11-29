@@ -6,25 +6,7 @@
 .about, .prep, .paths, .waitlist, .two-col, .cards3, .honest-grid, .step, .steps-long li { grid-template-columns: minmax(0, 1fr); }
 .steps-long li { grid-template-columns: 4.5rem minmax(0, 1fr); }
 
-/* =============== HERO: лист від лікарки, фото праворуч =============== */
-.hero { background: var(--cream-50); color: var(--ink-800); }
-.hero__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); padding-block: clamp(1.5rem, 1rem + 2vw, 3rem) clamp(2.5rem, 1.5rem + 3vw, 4.5rem); align-items: start; }
-.hero__copy { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); justify-items: start; max-width: 46rem; min-width: 0; }
-.hero .kicker { font-size: var(--fs-xs); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); }
-.hero h1 { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.75rem, 1.2rem + 2.2vw, 2.9rem); line-height: 1.1; letter-spacing: -0.02em; overflow-wrap: anywhere; hyphens: manual; }
-.hero__letter { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; gap: var(--sp-3); font-size: var(--fs-base); line-height: 1.6; color: var(--ink-soft); }
-.hero__signature { font-family: var(--font-display); font-style: italic; font-size: 2rem; line-height: 1; color: var(--voice); transform: rotate(-3deg); transform-origin: left; }
-.hero__cta { display: flex; flex-wrap: wrap; min-width: 0; gap: var(--sp-3); align-items: center; margin-top: var(--sp-2); }
-.hero__cta .link-arrow { text-align: left; }
-.hero__figure { margin: 0; display: grid; gap: var(--sp-3); }
-.hero__figure img { width: 100%; height: auto; aspect-ratio: 4 / 5; max-height: 34rem; object-fit: cover; object-position: 50% 20%; display: block; }
-.hero__figure figcaption { font-size: var(--fs-sm); color: var(--ink-soft); }
-@media (min-width: 900px) {
-  .hero__grid { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: var(--sp-6); align-items: center; }
-  .hero__copy { gap: var(--sp-4); align-self: center; padding-bottom: var(--sp-6); }
-  .hero__cta { margin-top: var(--sp-4); }
-  .hero__figure { max-width: 34rem; justify-self: end; width: 100%; }
-}
+/* HERO — див. блок «HERO» наприкінці файлу */
 
 /* =============== ПОВЗУНОК «НАСКІЛЬКИ ВАМ СТРАШНО?» =============== */
 .sky {
@@ -555,7 +537,6 @@ input[type="range"]:focus-visible { outline: 3px solid var(--lime-500); outline-
 .video-card .small { color: var(--text-muted); font-size: var(--fs-sm); }
 
 /* =============== ДОДАТКИ: геро-лід, Instagram, чернетка для асистента =============== */
-.hero__lede { font-size: var(--fs-lg); line-height: 1.5; color: var(--ink-soft); max-width: 46rem; }
 .ig-link { display: inline-flex; align-items: center; gap: 0.55rem; }
 .ig-link svg { width: 1.35em; height: 1.35em; flex: none; }
 .ig-nick { color: var(--lime-500); font-weight: 700; }
@@ -615,8 +596,6 @@ input[type="range"]:focus-visible { outline: 3px solid var(--lime-500); outline-
 .schedule dd span { display: block; font-weight: 400; font-size: var(--fs-sm); color: var(--text-soft); }
 .video-card__frame--img { background: var(--ink-800); }
 .video-card__frame--img img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.hero__ig .ig-link { color: var(--ink-800); }
-.hero__ig .ig-nick { text-decoration-color: var(--voice); }
 
 /* ---------- Збір ---------- */
 .zbir { padding-block: var(--sp-7) var(--section-y); background: var(--cream-50); }
@@ -628,43 +607,87 @@ input[type="range"]:focus-visible { outline: 3px solid var(--lime-500); outline-
 .zbir__copy p:not(.kicker) { color: #efe9db; max-width: 34rem; }
 .zbir__btn { --btn-bg: var(--sand-300); --btn-bg-hover: var(--cream-50); --btn-text: var(--ink-900); --btn-dot: var(--terra-600); justify-self: start; }
 @media (min-width: 800px) { .zbir__card { grid-template-columns: auto 1fr auto; gap: var(--sp-6); } }
-.hero__ig .ig-nick { color: var(--ink-800); }
 
 .path .note--lg { font-size: var(--fs-base); line-height: 1.6; }
 .podcast-cover { display: block; width: min(100%, 20rem); border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; }
 .podcast-cover img { display: block; width: 100%; height: auto; }
 
-.hero__lede span { display: block; }
-
-/* ---------- Геро на ноутбуці: той самий текст, менше рядків і висоти ---------- */
-@media (min-width: 1100px) {
-  .hero__grid { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); padding-block: 2rem 2.5rem; }
-  .hero__copy { gap: var(--sp-5); max-width: none; padding-bottom: 0; }
-  .hero h1 { font-size: clamp(2rem, 0.8rem + 1.75vw, 2.45rem); line-height: 1.15; }
-  .hero__lede, .hero__more { font-size: var(--fs-base); }
-  .hero__lede span { white-space: nowrap; }
-  .hero__more, .hero__quote { margin-top: 0; }
-  .hero__quote { font-size: 1.35rem; }
-  .hero__meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-5); }
-  .hero__meta p { margin: 0; }
-  .hero__cta { margin-top: 0; }
-}
 
 /* ---------- Телефон: кнопки вебінарів в один ряд, компактне геро ---------- */
 @media (max-width: 639.98px) {
   .wcard__actions { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-2); }
   .wcard__actions .btn { justify-self: stretch; justify-content: center; padding-inline: .5rem; gap: .4rem; font-size: var(--fs-sm); }
 
-  .hero__grid { padding-block: 1.25rem 2rem; gap: var(--sp-5); }
-  .hero__copy { gap: 0; }
-  .hero h1 { font-size: clamp(1.5rem, 0.5rem + 4.6vw, 2rem); line-height: 1.16; text-wrap: balance; }
-  .hero__lede, .hero__more { font-size: .9375rem; line-height: 1.5; }
-  .hero__lede { margin-top: var(--sp-4); }
-  .hero__lede span { text-wrap: balance; }
-  .hero__more { margin-top: var(--sp-3); }
-  .hero__quote { margin-top: var(--sp-4); padding-left: var(--sp-3); border-left: 3px solid var(--lime-500); font-size: 1.125rem; line-height: 1.35; text-wrap: balance; }
-  .hero__meta { display: grid; gap: var(--sp-2); margin-top: var(--sp-4); font-size: .9375rem; }
-  .hero__meta p { margin: 0; }
-  .hero__cta { display: grid; grid-template-columns: minmax(0, 1fr); justify-self: stretch; gap: var(--sp-2); margin-top: var(--sp-4); }
-  .hero__cta .btn { justify-content: center; min-height: 3rem; }
 }
+
+/* =============== HERO =============== */
+.hero { background: var(--cream-50); color: var(--ink-800); }
+.hero__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); align-items: start; padding-block: clamp(1.25rem, 0.75rem + 2vw, 3rem) var(--sp-5); }
+.hero__figure { margin: 0; min-width: 0; }
+.hero__figure img { display: block; width: 100%; height: auto; aspect-ratio: 5 / 4; max-height: min(62svh, 34rem); object-fit: cover; object-position: 50% 18%; border-radius: var(--r-lg); }
+.hero__copy { display: flex; flex-direction: column; align-items: flex-start; gap: clamp(1.5rem, 1.25rem + 0.6vw, 2rem); min-width: 0; }
+.hero h1 { max-width: 17em; font-family: var(--font-display); font-weight: 600; font-size: clamp(1.875rem, 1.25rem + 2.4vw, 3.25rem); line-height: 1.1; letter-spacing: -0.015em; text-wrap: balance; }
+.hero__lede { max-width: 55ch; font-size: var(--fs-lg); line-height: 1.5; font-weight: 500; color: var(--ink-800); }
+
+/* смуга фактів: дрібний вступ — велике слово (serif) — дрібний підпис */
+.hero__facts { display: grid; grid-template-columns: minmax(0, 1fr); width: 100%; border-top: 1px solid var(--line); }
+.hero__facts li { display: flex; flex-direction: column; gap: 0.2rem; padding-block: var(--sp-4); border-bottom: 1px solid var(--line); }
+.hero__fact-main { display: flex; flex-direction: column; gap: 0.2rem; }
+.hero__facts b { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.375rem, 0.95rem + 0.95vw, 2rem); line-height: 1.1; letter-spacing: -0.01em; color: var(--ink-800); }
+.hero__fact-pre, .hero__fact-cap { font-size: var(--fs-xs); line-height: 1.45; color: var(--text-muted); }
+@media (min-width: 640px) {
+  .hero__facts { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto auto; border-bottom: 1px solid var(--line); }
+  .hero__facts li { display: grid; grid-row: span 2; grid-template-rows: subgrid; align-content: start; gap: 0.35rem; padding: var(--sp-4) var(--sp-4) var(--sp-4) var(--sp-5); border-bottom: 0; border-left: 1px solid var(--line); }
+  .hero__facts li:first-child { padding-left: 0; border-left: 0; }
+  .hero__fact-pre { align-self: end; }
+}
+
+/* pull-quote */
+.hero__quote { padding: var(--sp-1) 0 var(--sp-1) var(--sp-5); border-left: 3px solid var(--lime-500); }
+.hero__quote p { max-width: 24ch; font-family: var(--font-display); font-style: italic; font-weight: 500; font-size: clamp(1.375rem, 1.1rem + 1vw, 1.875rem); line-height: 1.3; color: var(--voice); text-wrap: balance; }
+
+.hero__cta { display: flex; flex-wrap: wrap; gap: var(--sp-3); }
+
+/* компактний ряд контактів-чіпів */
+.hero__chips { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: calc(var(--sp-2) * -1); }
+.chip { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 0.45rem; min-height: 2.25rem; padding: 0.35rem 0.85rem; border: 1px solid var(--line); border-radius: var(--r-pill); background: rgb(255 255 255 / 0.55); color: var(--ink-800); font-size: var(--fs-xs); font-weight: 500; line-height: 1.3; text-decoration: none; transition: border-color var(--t-fast); }
+a.chip:hover { border-color: var(--ink-800); text-decoration: none; }
+.chip svg { width: 1rem; height: 1rem; flex: none; }
+.chip__tag { padding: 0.1rem 0.5rem; border-radius: var(--r-pill); background: var(--ink-800); color: var(--sand-300); font-size: 0.6875rem; letter-spacing: 0.02em; }
+
+@media (max-width: 639.98px) {
+  .hero__cta { display: grid; grid-template-columns: minmax(0, 1fr); width: 100%; gap: var(--sp-2); }
+  .hero__cta .btn { width: 100%; }
+}
+@media (min-width: 900px) {
+  .hero__grid { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); column-gap: clamp(2rem, 0.5rem + 3.5vw, 4.5rem); }
+  .hero__copy { grid-column: 1; grid-row: 1; }
+  .hero__figure { grid-column: 2; grid-row: 1; }
+  .hero__figure img { aspect-ratio: 4 / 5; max-height: 40rem; }
+}
+
+/* =============== РИТМ І ТИПОГРАФІКА: 3 стилі — serif-заголовки, sans-текст, italic-акцент =============== */
+h1, h2, h3 { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.01em; line-height: 1.12; }
+h3 { line-height: 1.25; }
+.section-head > * { max-width: 55ch; }
+.section-head > h2 { max-width: 22ch; }
+.about__copy p, .prose p, .callout p, .faq__a p { max-width: 55ch; }
+.btn, .link-arrow, .faq summary, .ops summary, .kicker b { font-weight: 600; }
+.ig-link, .ig-nick { text-decoration: none; }
+
+/* Про мене: факти — сітка карток */
+@media (min-width: 768px) {
+  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-3); margin-top: var(--sp-2); }
+  .facts > div, .facts > div:first-child { padding: var(--sp-4) var(--sp-5); border: 1px solid var(--line); border-radius: var(--r-md); background: rgb(248 242 230 / 0.04); align-content: start; }
+}
+
+/* Акордеони (Підготовка) */
+.acc { margin-top: var(--sp-3); background: var(--card); border: 1px solid var(--line); border-radius: var(--r-md); }
+.acc:first-of-type { margin-top: var(--sp-6); }
+.acc[open] { border-color: var(--ink-800); }
+.acc > summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: var(--sp-3); padding: var(--sp-4) var(--sp-5); font-family: var(--font-display); font-weight: 600; font-size: var(--fs-lg); line-height: 1.3; }
+.acc > summary::-webkit-details-marker { display: none; }
+.acc > summary::after { content: "+"; flex: none; font-family: var(--font-body); font-size: 1.4rem; line-height: 1; color: var(--voice); }
+.acc[open] > summary::after { content: "–"; }
+.acc__body { padding: 0 var(--sp-5) var(--sp-5); display: grid; gap: var(--sp-3); color: var(--text-soft); }
+.acc .skip-prep { margin-top: 0; }

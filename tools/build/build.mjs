@@ -75,7 +75,7 @@ function header(root, cur) {
   const a = (href, text, key) => `<li><a class="nav__link" href="${href}"${cur === key ? ' aria-current="page"' : ""}>${text}</a></li>`;
   return `<header class="site-header">
   <div class="container">
-    <a class="logo" href="${root || "./"}" aria-label="Dr. Prystaia — proctology, на головну"><img class="logo__img" src="${root}assets/img/logo-bone.png" width="800" height="341" alt="Dr. Prystaia — proctology"></a>
+    <a class="logo" href="${root || "./"}" aria-label="Dr. Prystaia — proctology, на головну"><img class="logo__img" src="${root}assets/img/logo-bone-400.webp" width="400" height="171" alt="Dr. Prystaia — proctology"></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Меню"><span></span></button>
     <nav class="nav" id="site-nav" aria-label="Основна навігація">
       <ul class="nav__list">
@@ -107,7 +107,7 @@ function footer(root) {
   <div class="container">
     <div class="footer-grid">
       <div>
-        <a class="logo" href="${root || "./"}" aria-label="На головну"><img class="logo__img" src="${root}assets/img/logo-bone.png" width="800" height="341" alt="Dr. Prystaia — proctology"></a>
+        <a class="logo" href="${root || "./"}" aria-label="На головну"><img class="logo__img" src="${root}assets/img/logo-bone-400.webp" width="400" height="171" alt="Dr. Prystaia — proctology"></a>
         <p style="margin-top:1rem;max-width:26rem;color:var(--muted-on-dark)">Анастасія Пристая — лікар-хірург, колопроктолог. Очні консультації в Києві, онлайн-бесіди в Telegram.</p>
         <p style="margin-top:.75rem"><a class="ig-link" href="${D.IG}" rel="noopener" target="_blank">${IG_ICON}<span class="ig-nick">@dr.anastasiia_prystaia</span></a></p>
         <p style="margin-top:.75rem;max-width:26rem">${D.DIARY_URL ? `<a class="ig-link" href="${D.DIARY_URL}" rel="noopener" target="_blank">${TG_ICON}<span class="ig-nick">Telegram: «Щоденник проктолога»</span></a>` : `<span class="ph">[ПОСИЛАННЯ НА TELEGRAM-КАНАЛ]</span> Telegram: «Щоденник проктолога»`}<br><small style="color:var(--muted-on-dark)">Не для слабкодухих.</small></p>
@@ -151,7 +151,7 @@ const tail = (root, list) => `${scripts(root, list)}
 
 const crumbs = (root, name) => `<nav class="crumbs" aria-label="Навігація"><ol><li><a href="${root || "./"}">Головна</a></li><li><span aria-current="page">${name}</span></li></ol></nav>`;
 
-const faqHtml = D.FAQ.map(([q, a]) => `<details><summary>${q}</summary><div class="faq__a">${a}</div></details>`).join("\n");
+const faqHtml = D.FAQ.map(([q, a], i) => `<details${i === 0 ? " open" : ""} data-reveal><summary>${q}</summary><div class="faq__a">${a}</div></details>`).join("\n");
 
 // ---------------- JSON-LD ----------------
 const physician = {
@@ -242,7 +242,7 @@ ${A.stats.map((x) => `          <li><b>${txt(x.value)}</b><span>${rich(x.text)}<
 ${A.facts.map((x) => `          <div><dt>${txt(x.title)}</dt><dd>${rich(x.text)}</dd></div>`).join("\n")}
         </dl>` : "";
   const book = `
-        <div class="book" data-reveal>${fs.existsSync(path.join(OUT, "assets/img/book-cover.webp")) ? `<img class="book__cover" src="assets/img/book-cover.webp" alt="Обкладинка книги «Треба трошки потерпіти»" loading="lazy" decoding="async">` : ""}<div><p class="kicker">Книга</p><h3>«Треба трошки потерпіти»</h3><p>Я — авторка цієї книги.</p>${D.BOOK_URL ? `<p><a class="btn btn--sm" href="${D.BOOK_URL}" target="_blank" rel="noopener">Купити у «Віхолі» ${ARROW}</a></p>` : `<p><span class="ph">[ПОСИЛАННЯ НА КНИГУ У «ВІХОЛІ»]</span></p>`}</div></div>`;
+        <div class="book" data-reveal>${fs.existsSync(path.join(OUT, "assets/img/book-cover.webp")) ? `<img class="book__cover" src="assets/img/book-cover-240.webp" width="240" height="328" alt="Обкладинка книги «Треба трошки потерпіти»" loading="lazy" decoding="async">` : ""}<div><p class="kicker">Книга</p><h3>«Треба трошки потерпіти»</h3><p>Я — авторка цієї книги.</p>${D.BOOK_URL ? `<p><a class="btn btn--sm" href="${D.BOOK_URL}" target="_blank" rel="noopener">Купити у «Віхолі» ${ARROW}</a></p>` : `<p><span class="ph">[ПОСИЛАННЯ НА КНИГУ У «ВІХОЛІ»]</span></p>`}</div></div>`;
   const B = D.BOOKING;
   const IP = B.inperson;
 
@@ -252,28 +252,31 @@ ${A.facts.map((x) => `          <div><dt>${txt(x.title)}</dt><dd>${rich(x.text)}
 <!-- 1. HERO: лист від лікарки -->
 <section class="hero" id="top" aria-labelledby="hero-title">
   <div class="container hero__grid">
+    <figure class="hero__figure" data-reveal style="--d:.1s">
+      <picture>
+        <source type="image/webp" srcset="assets/img/hero-cap-640.webp 640w, assets/img/hero-cap-1080.webp 1080w" sizes="(min-width: 900px) 460px, 100vw">
+        <img src="assets/img/hero-cap-1080.webp" width="1080" height="1080" alt="Анастасія Пристая в лайм-зеленій хірургічній шапочці, синій формі та лаймових рукавичках" fetchpriority="high" decoding="async">
+      </picture>
+    </figure>
     <div class="hero__copy">
       <h1 id="hero-title" data-mask>Вітаю! Я Анастасія Пристая, амбасадорка нестрашної проктології</h1>
-      <p class="hero__lede" data-reveal style="--d:.3s"><span>Консультую без&nbsp;сорому, без&nbsp;болю, комфортно та&nbsp;приватно.</span> <span>Чоловіків та жінок 18 – 100+ років.</span></p>
-      <p class="hero__more" data-reveal style="--d:.38s"><span>Оперую весь обсяг проктологічних втручань останні 15 років,</span> <span>виконую 300+ операцій на рік, але <strong>ЗАВЖДИ ПО ПОКАЗАХ</strong>.</span></p>
-      <p class="hero__quote" data-reveal style="--d:.42s">Краща операція це та, яку вдалось не зробити.</p>
-      <div class="hero__meta">
-        <p class="hero__where" data-reveal style="--d:.46s">Приймаю в Києві, очно та онлайн.</p>
-        <p class="hero__ig" data-reveal style="--d:.5s"><a class="ig-link" href="${D.IG}" rel="noopener" target="_blank">${IG_ICON}<span class="ig-nick">@dr.anastasiia_prystaia</span></a></p>
-        <p class="hero__ig" data-reveal style="--d:.54s"><a class="ig-link" href="${D.DIARY_URL}" rel="noopener" target="_blank">${TG_ICON}<span class="ig-nick">Telegram-канал «Щоденник проктолога»</span></a> <small class="hero__tg-note">— не для слабкодухих</small></p>
-      </div>
-      <div class="hero__cta" data-reveal style="--d:.45s">
+      <p class="hero__lede" data-reveal style="--d:.2s">Консультую без&nbsp;сорому, без&nbsp;болю, комфортно та&nbsp;приватно. Чоловіків та жінок 18&nbsp;–&nbsp;100+ років.</p>
+      <ul class="hero__facts" data-reveal style="--d:.28s" aria-label="Коротко про досвід">
+        <li><span class="hero__fact-pre">Оперую весь обсяг проктологічних втручань останні</span><span class="hero__fact-main"><b>15 років</b><span class="hero__fact-cap">у проктології</span></span></li>
+        <li><span class="hero__fact-pre">виконую</span><span class="hero__fact-main"><b>300+</b><span class="hero__fact-cap">операцій на рік</span></span></li>
+        <li><span class="hero__fact-pre">але</span><span class="hero__fact-main"><b>Завжди по показах</b></span></li>
+      </ul>
+      <blockquote class="hero__quote" data-reveal style="--d:.34s"><p>Краща операція це та, яку вдалось не зробити.</p></blockquote>
+      <div class="hero__cta" data-reveal style="--d:.4s">
         <a class="btn" href="#zapys">Записатись на консультацію</a>
         <a class="btn btn--ghost" href="#learn">Придбати вебінари</a>
       </div>
+      <ul class="hero__chips" data-reveal style="--d:.46s" aria-label="Де мене знайти">
+        <li class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Приймаю в Києві, очно та онлайн.</li>
+        <li><a class="chip" href="${D.IG}" rel="noopener" target="_blank">${IG_ICON}@dr.anastasiia_prystaia</a></li>
+        <li><a class="chip" href="${D.DIARY_URL}" rel="noopener" target="_blank">${TG_ICON}Telegram-канал «Щоденник проктолога»<span class="chip__tag">не для слабкодухих</span></a></li>
+      </ul>
     </div>
-    <figure class="hero__figure" data-reveal style="--d:.2s">
-      <picture>
-        <source type="image/webp" srcset="assets/img/hero-cap-640.webp 640w, assets/img/hero-cap-1080.webp 1080w" sizes="(min-width: 900px) 520px, 100vw">
-        <img src="assets/img/hero-cap-1080.webp" width="1080" height="1080" alt="Анастасія Пристая в лайм-зеленій хірургічній шапочці, синій формі та лаймових рукавичках" fetchpriority="high" decoding="async">
-      </picture>
-      <figcaption>15 років у проктології. 300+ операцій на рік — завжди за показами</figcaption>
-    </figure>
   </div>
 </section>
 
@@ -373,19 +376,23 @@ ${A.facts.map((x) => `          <div><dt>${txt(x.title)}</dt><dd>${rich(x.text)}
       <div>
         <p class="prep__progress" aria-live="polite"><span data-prep-count>Готово: 0 з ${D.PREP.length}</span><span class="prep__meter" aria-hidden="true"><i data-prep-meter></i></span></p>
         <ul class="checklist" style="margin-top:1rem">${prep}</ul>
-        <div class="skip-prep">
-          <h3>Коли готуватись не потрібно</h3>
+        <details class="acc" open data-reveal>
+          <summary>Коли готуватись не потрібно</summary>
+          <div class="acc__body skip-prep">
           <ul>
             <li><span><strong>Ситуація ургентна.</strong> Але тоді пацієнт приїздить каретою швидкої, а не читає цей текст.</span></li>
             <li><span><strong>Консультація післяопераційна.</strong> Такий огляд переслідує зовсім інші цілі.</span></li>
             <li><span><strong>Консультація повторна,</strong> і я сказала, що до неї готуватись не потрібно.</span></li>
             <li><span><strong>Ви боїтесь через біль чи кров'янисті виділення.</strong> Якщо складно — не потрібно. Розберемось в будь-якому випадку.</span></li>
           </ul>
-        </div>
-        <div class="callout" style="margin-top:2rem">
-          <h3>А якщо не підготувались?</h3>
+          </div>
+        </details>
+        <details class="acc" data-reveal>
+          <summary>А якщо не підготувались?</summary>
+          <div class="acc__body">
           <p>Я нікуди не дінусь — проконсультую. Але є певна ймовірність, що щось пропущу, і якість такого огляду помітно падає. Тому краще встигнути.</p>
-        </div>
+          </div>
+        </details>
       </div>
       <aside class="calc theme-dark" aria-labelledby="calc-title">
         <h3 id="calc-title">О котрій мікроклізма?</h3>
@@ -450,7 +457,7 @@ ${A.facts.map((x) => `          <div><dt>${txt(x.title)}</dt><dd>${rich(x.text)}
     </div>
     <p class="ops-lead"><strong>Маю один з найбільших досвідів лікування ректовагінальних нориць та OASIS</strong> (Obstetric Anal Sphincter Injuries, акушерські ушкодження анального сфінктера).</p>
     <div class="ops-grid">
-${D.OPS.map(([t, l], i) => `      <details class="ops${i === 0 ? " ops--accent" : ""}"><summary>${t}</summary><ul>${l.map((x) => `<li>${x}</li>`).join("")}</ul>${t === "Геморой" ? `<p class="ops__more">Щоб краще розумітись в проблемі геморою, запрошую переглянути лекцію — <button type="button" class="ops__link" data-wopen="w-gemoroi">вебінар «Геморой»</button>.</p>` : ""}</details>`).join("\n")}
+${D.OPS.map(([t, l], i) => `      <details class="ops${i === 0 ? " ops--accent" : ""}"${i === 0 ? " open" : ""} data-reveal style="--d:${(i % 2) * 0.06}s"><summary>${t}</summary><ul>${l.map((x) => `<li>${x}</li>`).join("")}</ul>${t === "Геморой" ? `<p class="ops__more">Щоб краще розумітись в проблемі геморою, запрошую переглянути лекцію — <button type="button" class="ops__link" data-wopen="w-gemoroi">вебінар «Геморой»</button>.</p>` : ""}</details>`).join("\n")}
     </div>
   </div>
 </section>
@@ -538,7 +545,7 @@ ${D.OPS.map(([t, l], i) => `      <details class="ops${i === 0 ? " ops--accent" 
         <figcaption><span class="learn-card__kind">${txt(m.kind || "Медіа")}</span><strong>${txt(m.title)}</strong>${m.source ? `<span class="small">${txt(m.source)}</span>` : ""}${btn}</figcaption>
       </figure>`;
       }).join("\n      ")}
-      <article class="learn-card learn-card--ig" data-reveal style="--d:${(D.MEDIA.length % 3) * 0.1}s"><div class="learn-card__top"><img class="learn-card__avatar" src="assets/img/portrait-constellation-520.webp" width="520" height="520" loading="lazy" decoding="async" alt="Анастасія Пристая в шапочці із сузір'ями"><span class="learn-card__kind learn-card__kind--ig">${IG_ICON}</span></div><h3>Говорю так само, як тут</h3><p>Сторіс, хайлайти, Reels.<br>Більше тут <svg class="arrow-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="18" height="18" style="display:inline-block;vertical-align:-0.2em;margin-left:0.25em"><path d="M12 5v14M6 13l6 6 6-6"/></svg></p><a class="link-arrow ig-link" href="${D.IG}" rel="noopener" target="_blank"><span class="ig-nick">@dr.anastasiia_prystaia</span> ${ARROW}</a></article>
+      <article class="learn-card learn-card--ig" data-reveal style="--d:${(D.MEDIA.length % 3) * 0.1}s"><div class="learn-card__top"><img class="learn-card__avatar" src="assets/img/portrait-constellation-160.webp" width="160" height="160" loading="lazy" decoding="async" alt="Анастасія Пристая в шапочці із сузір'ями"><span class="learn-card__kind learn-card__kind--ig">${IG_ICON}</span></div><h3>Говорю так само, як тут</h3><p>Сторіс, хайлайти, Reels.<br>Більше тут <svg class="arrow-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="18" height="18" style="display:inline-block;vertical-align:-0.2em;margin-left:0.25em"><path d="M12 5v14M6 13l6 6 6-6"/></svg></p><a class="link-arrow ig-link" href="${D.IG}" rel="noopener" target="_blank"><span class="ig-nick">@dr.anastasiia_prystaia</span> ${ARROW}</a></article>
     </div>
     <p class="learn-more" data-reveal><a class="btn" href="interviu/">Переглянути більше інтерв'ю та подкастів ${ARROW}</a></p>
   </div>
