@@ -685,15 +685,12 @@ input[type="range"]:focus-visible { outline: 3px solid var(--lime-500); outline-
 .hero .hero__lede, .hero .hero__more, .hero .hero__quote, .hero .hero__cta, .hero .hero__meta { margin-top: var(--hero-gap); }
 
 /* ---------- Фото з операційної ---------- */
-.or-photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-4); margin-top: var(--sp-7); }
-.or-photos figure { margin: 0; }
+/* Стрічка в один ряд на всіх пристроях: 2 фото на телефоні, 3 — ширше; гортається пальцем і сама кожні 2 с (js/interactive.js) */
+.or-photos { --or-gap: var(--sp-3); --or-n: 2; display: flex; gap: var(--or-gap); margin-top: var(--sp-7); overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.or-photos::-webkit-scrollbar { display: none; }
+.or-photos figure { flex: 0 0 calc((100% - (var(--or-n) - 1) * var(--or-gap)) / var(--or-n)); margin: 0; scroll-snap-align: start; }
 .or-photos img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: var(--r-lg); }
-/* Телефон: стрічка по 2 фото, гортається пальцем і сама кожні 2 с (js/interactive.js) */
-@media (max-width: 639.98px) {
-  .or-photos { display: flex; gap: var(--sp-3); overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
-  .or-photos::-webkit-scrollbar { display: none; }
-  .or-photos figure { flex: 0 0 calc((100% - var(--sp-3)) / 2); scroll-snap-align: start; }
-}
+@media (min-width: 640px) { .or-photos { --or-gap: var(--sp-4); --or-n: 3; } }
 
 /* ---------- YouTube-обкладинка замість важкого плеєра ---------- */
 .yt-facade { position: relative; display: block; width: 100%; height: 100%; padding: 0; border: 0; background: #000; cursor: pointer; }

@@ -214,16 +214,15 @@
   });
 })();
 
-// Фото з операційної на телефоні: стрічка по 2, сама зсувається на одне фото кожні 2 с
+// Фото з операційної: стрічка (2 фото на телефоні, 3 ширше), сама зсувається на одне фото кожні 2 с
 (function () {
   var strip = document.querySelector(".or-photos");
   if (!strip) return;
-  var mqPhone = window.matchMedia("(max-width: 639.98px)");
   var mqCalm = window.matchMedia("(prefers-reduced-motion: reduce)");
   var pausedUntil = 0;
   function onScreen() { var r = strip.getBoundingClientRect(); return r.bottom > 0 && r.top < window.innerHeight; }
   function step() {
-    if (!mqPhone.matches || mqCalm.matches || !onScreen() || Date.now() < pausedUntil || document.hidden) return;
+    if (mqCalm.matches || !onScreen() || Date.now() < pausedUntil || document.hidden) return;
     var fig = strip.querySelector("figure");
     if (!fig) return;
     var gap = parseFloat(getComputedStyle(strip).columnGap) || 0;
