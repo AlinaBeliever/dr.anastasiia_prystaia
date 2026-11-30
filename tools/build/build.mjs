@@ -272,8 +272,8 @@ ${A.facts.map((x) => `          <div><dt>${txt(x.title)}</dt><dd>${rich(x.text)}
     </div>
     <figure class="hero__figure" data-reveal style="--d:.2s">
       <picture>
-        <source type="image/webp" srcset="assets/img/hero-surgery-560.webp 560w, assets/img/hero-surgery-960.webp 960w" sizes="(min-width: 900px) 520px, 100vw">
-        <img src="assets/img/hero-surgery-960.webp" width="960" height="1280" alt="Анастасія Пристая в операційній у хірургічному халаті, шапочці й масці" fetchpriority="high" decoding="async">
+        <source type="image/webp" srcset="assets/img/hero-prep-560.webp 560w, assets/img/hero-prep-960.webp 960w" sizes="(min-width: 900px) 520px, 100vw">
+        <img src="assets/img/hero-prep-960.webp" width="960" height="1280" alt="Анастасія Пристая в операційній у хірургічному халаті, квітчастій шапочці й масці" fetchpriority="high" decoding="async">
       </picture>
     </figure>
   </div>
@@ -456,7 +456,7 @@ ${D.OPS.map(([t, l], i) => `      <details class="ops${i === 0 ? " ops--olive" :
     </div>
     <div class="or-photos">
       <figure data-reveal><img src="assets/img/or-operating-800.webp" width="800" height="1067" loading="lazy" decoding="async" alt="Анастасія Пристая оперує в операційній"></figure>
-      <figure data-reveal style="--d:.08s"><img src="assets/img/or-prep-800.webp" width="800" height="1067" loading="lazy" decoding="async" alt="Анастасія Пристая в операційній перед втручанням"></figure>
+      <figure data-reveal style="--d:.08s"><img src="assets/img/or-look-800.webp" width="800" height="1067" loading="lazy" decoding="async" alt="Анастасія Пристая в операційній у хірургічному халаті, шапочці й масці"></figure>
       <figure data-reveal style="--d:.16s"><img src="assets/img/or-closeup-800.webp" width="800" height="1068" loading="lazy" decoding="async" alt="Анастасія Пристая під час операції, крупний план"></figure>
       <figure data-reveal><img src="assets/img/or-floral-800.webp" width="800" height="1067" loading="lazy" decoding="async" alt="Анастасія Пристая оперує в квітчастій шапочці"></figure>
       <figure data-reveal style="--d:.08s"><img src="assets/img/or-scrub-800.webp" width="800" height="1067" loading="lazy" decoding="async" alt="Анастасія Пристая готується до операції"></figure>
