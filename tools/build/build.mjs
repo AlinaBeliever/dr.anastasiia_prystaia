@@ -272,8 +272,8 @@ ${A.facts.map((x) => `          <div><dt>${txt(x.title)}</dt><dd>${rich(x.text)}
     </div>
     <figure class="hero__figure" data-reveal style="--d:.2s">
       <picture>
-        <source type="image/webp" srcset="assets/img/hero-prep-560.webp 560w, assets/img/hero-prep-960.webp 960w" sizes="(min-width: 900px) 520px, 100vw">
-        <img src="assets/img/hero-prep-960.webp" width="960" height="1280" alt="Анастасія Пристая в операційній у хірургічному халаті, квітчастій шапочці й масці" fetchpriority="high" decoding="async">
+        <source type="image/webp" srcset="assets/img/hero-mirror-560.webp 560w, assets/img/hero-mirror-960.webp 960w" sizes="(min-width: 900px) 520px, 100vw">
+        <img src="assets/img/hero-mirror-960.webp" width="960" height="1280" alt="Анастасія Пристая перед операцією біля дзеркала, у квітчастій шапочці й масці" fetchpriority="high" decoding="async">
       </picture>
     </figure>
   </div>
@@ -455,13 +455,19 @@ ${A.facts.map((x) => `          <div><dt>${txt(x.title)}</dt><dd>${rich(x.text)}
 ${D.OPS.map(([t, l], i) => `      <details class="ops${i === 0 ? " ops--olive" : ""}"><summary>${t}</summary><ul>${l.map((x) => `<li>${x}</li>`).join("")}</ul>${t === "Геморой" ? `<p class="ops__more">Щоб краще розібратись у проблемі геморою, запрошую переглянути лекцію — <button type="button" class="ops__link" data-wopen="w-gemoroi">вебінар «Геморой»</button>.</p>` : ""}</details>`).join("\n")}
     </div>
     <div class="or-photos">
-      <figure data-reveal><img src="assets/img/or-operating-800.webp" width="800" height="1067" loading="lazy" decoding="async" alt="Анастасія Пристая оперує в операційній"></figure>
-      <figure data-reveal style="--d:.08s"><img src="assets/img/or-look-800.webp" width="800" height="1067" loading="lazy" decoding="async" alt="Анастасія Пристая в операційній у хірургічному халаті, шапочці й масці"></figure>
-      <figure data-reveal style="--d:.16s"><img src="assets/img/or-closeup-800.webp" width="800" height="1068" loading="lazy" decoding="async" alt="Анастасія Пристая під час операції, крупний план"></figure>
-      <figure data-reveal><img src="assets/img/or-floral-800.webp" width="800" height="1067" loading="lazy" decoding="async" alt="Анастасія Пристая оперує в квітчастій шапочці"></figure>
-      <figure data-reveal style="--d:.08s"><img src="assets/img/or-scrub-800.webp" width="800" height="1067" loading="lazy" decoding="async" alt="Анастасія Пристая готується до операції"></figure>
-      <figure data-reveal style="--d:.16s"><img src="assets/img/or-loupes-800.webp" width="800" height="1067" loading="lazy" decoding="async" alt="Анастасія Пристая під час операції в хірургічній оптиці"></figure>
-      <figure data-reveal><img src="assets/img/or-mirror-800.webp" width="800" height="1067" loading="lazy" decoding="async" alt="Анастасія Пристая перед операцією, відображення в дзеркалі"></figure>
+      <figure data-reveal><img src="assets/img/or-01-800.webp" width="800" height="1066" loading="lazy" decoding="async" alt="Анастасія Пристая перед операцією біля дзеркала"></figure>
+      <figure data-reveal style="--d:.08s"><img src="assets/img/or-02-800.webp" width="800" height="1066" loading="lazy" decoding="async" alt="Анастасія Пристая оперує в квітчастій шапочці"></figure>
+      <figure data-reveal style="--d:.16s"><img src="assets/img/or-03-800.webp" width="800" height="1066" loading="lazy" decoding="async" alt="Анастасія Пристая під час операції"></figure>
+      <figure data-reveal><img src="assets/img/or-04-800.webp" width="800" height="1066" loading="lazy" decoding="async" alt="Анастасія Пристая оперує разом з асистенткою"></figure>
+      <figure data-reveal style="--d:.08s"><img src="assets/img/or-05-800.webp" width="800" height="1066" loading="lazy" decoding="async" alt="Анастасія Пристая в операційній"></figure>
+      <figure data-reveal style="--d:.16s"><img src="assets/img/or-06-800.webp" width="800" height="1066" loading="lazy" decoding="async" alt="Анастасія Пристая оперує в хірургічній оптиці"></figure>
+      <figure data-reveal><img src="assets/img/or-07-800.webp" width="800" height="1066" loading="lazy" decoding="async" alt="Анастасія Пристая під час операції"></figure>
+      <figure data-reveal style="--d:.08s"><img src="assets/img/or-08-800.webp" width="800" height="1066" loading="lazy" decoding="async" alt="Анастасія Пристая під час операції"></figure>
+      <figure data-reveal style="--d:.16s"><img src="assets/img/or-09-800.webp" width="800" height="1066" loading="lazy" decoding="async" alt="Анастасія Пристая з колегами під час операції"></figure>
+      <figure data-reveal><img src="assets/img/or-10-800.webp" width="800" height="1066" loading="lazy" decoding="async" alt="Анастасія Пристая оперує в квітчастій шапочці"></figure>
+      <figure data-reveal style="--d:.08s"><img src="assets/img/or-11-800.webp" width="800" height="1066" loading="lazy" decoding="async" alt="Анастасія Пристая під час операції, крупний план"></figure>
+      <figure data-reveal style="--d:.16s"><img src="assets/img/or-12-800.webp" width="800" height="1066" loading="lazy" decoding="async" alt="Анастасія Пристая в операційній у хірургічній оптиці"></figure>
+      <figure data-reveal><img src="assets/img/or-13-800.webp" width="800" height="1066" loading="lazy" decoding="async" alt="Анастасія Пристая в операційній у хірургічному халаті й масці"></figure>
     </div>
   </div>
 </section>
