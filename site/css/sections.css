@@ -707,3 +707,8 @@ input[type="range"]:focus-visible { outline: 3px solid var(--lime-500); outline-
 .ops--olive summary::after { color: var(--sand-300); }
 .ops--olive li { color: #f1ecdf; }
 .ops--olive li::before { background: var(--sand-300); }
+
+/* «Плюшка онлайну»: без номера, оливковим */
+.steps-long li.steps-long__bonus { counter-increment: none; }
+.steps-long li.steps-long__bonus::before { content: ""; }
+.steps-long__bonus h3, .steps-long__bonus p { color: var(--terra-600); }
