@@ -688,8 +688,11 @@ input[type="range"]:focus-visible { outline: 3px solid var(--lime-500); outline-
 .or-photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-4); margin-top: var(--sp-7); }
 .or-photos figure { margin: 0; }
 .or-photos img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: var(--r-lg); }
+/* Телефон: стрічка по 2 фото, гортається пальцем і сама кожні 2 с (js/interactive.js) */
 @media (max-width: 639.98px) {
-  .or-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-3); }
+  .or-photos { display: flex; gap: var(--sp-3); overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .or-photos::-webkit-scrollbar { display: none; }
+  .or-photos figure { flex: 0 0 calc((100% - var(--sp-3)) / 2); scroll-snap-align: start; }
 }
 
 /* ---------- YouTube-обкладинка замість важкого плеєра ---------- */

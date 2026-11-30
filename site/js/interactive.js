@@ -213,3 +213,27 @@
     }
   });
 })();
+
+// Фото з операційної на телефоні: стрічка по 2, сама зсувається на одне фото кожні 2 с
+(function () {
+  var strip = document.querySelector(".or-photos");
+  if (!strip) return;
+  var mqPhone = window.matchMedia("(max-width: 639.98px)");
+  var mqCalm = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var pausedUntil = 0;
+  function onScreen() { var r = strip.getBoundingClientRect(); return r.bottom > 0 && r.top < window.innerHeight; }
+  function step() {
+    if (!mqPhone.matches || mqCalm.matches || !onScreen() || Date.now() < pausedUntil || document.hidden) return;
+    var fig = strip.querySelector("figure");
+    if (!fig) return;
+    var gap = parseFloat(getComputedStyle(strip).columnGap) || 0;
+    var w = fig.getBoundingClientRect().width + gap;
+    var atEnd = strip.scrollLeft + strip.clientWidth >= strip.scrollWidth - 4;
+    strip.scrollTo({ left: atEnd ? 0 : strip.scrollLeft + w, behavior: "smooth" });
+  }
+  // пауза, поки людина гортає сама
+  ["touchstart", "pointerdown", "wheel"].forEach(function (ev) {
+    strip.addEventListener(ev, function () { pausedUntil = Date.now() + 5000; }, { passive: true });
+  });
+  setInterval(step, 2000);
+})();
