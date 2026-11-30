@@ -269,8 +269,8 @@ ${A.facts.map((x) => `          <div><dt>${txt(x.title)}</dt><dd>${rich(x.text)}
     </div>
     <figure class="hero__figure" data-reveal style="--d:.2s">
       <picture>
-        <source type="image/webp" srcset="assets/img/hero-portrait-640.webp 640w, assets/img/hero-portrait-1080.webp 1080w" sizes="(min-width: 900px) 520px, 100vw">
-        <img src="assets/img/hero-portrait-1080.webp" width="1080" height="1441" alt="Анастасія Пристая в блакитній медичній формі" fetchpriority="high" decoding="async">
+        <source type="image/webp" srcset="assets/img/hero-portrait-bw-640.webp 640w, assets/img/hero-portrait-bw-1080.webp 1080w" sizes="(min-width: 900px) 520px, 100vw">
+        <img src="assets/img/hero-portrait-bw-1080.webp" width="1080" height="1440" alt="Анастасія Пристая, чорно-білий портрет у темному жакеті" fetchpriority="high" decoding="async">
       </picture>
     </figure>
   </div>
