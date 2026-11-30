@@ -454,6 +454,7 @@ ${D.OPS.map(([t, l], i) => `      <details class="ops"><summary>${t}</summary><u
     <div class="or-photos">
       <figure data-reveal><img src="assets/img/or-operating-800.webp" width="800" height="1067" loading="lazy" decoding="async" alt="Анастасія Пристая оперує в операційній"></figure>
       <figure data-reveal style="--d:.08s"><img src="assets/img/or-prep-800.webp" width="800" height="1067" loading="lazy" decoding="async" alt="Анастасія Пристая в операційній перед втручанням"></figure>
+      <figure data-reveal style="--d:.16s"><img src="assets/img/or-closeup-800.webp" width="800" height="1068" loading="lazy" decoding="async" alt="Анастасія Пристая під час операції, крупний план"></figure>
     </div>
   </div>
 </section>

@@ -685,7 +685,11 @@ input[type="range"]:focus-visible { outline: 3px solid var(--lime-500); outline-
 .hero .hero__lede, .hero .hero__more, .hero .hero__quote, .hero .hero__cta, .hero .hero__meta { margin-top: var(--hero-gap); }
 
 /* ---------- Фото з операційної ---------- */
-.or-photos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-4); margin-top: var(--sp-7); }
+.or-photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-4); margin-top: var(--sp-7); }
 .or-photos figure { margin: 0; }
 .or-photos img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: var(--r-lg); }
-@media (min-width: 900px) { .or-photos { max-width: 52rem; } }
+@media (max-width: 639.98px) {
+  .or-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-3); }
+  .or-photos figure:first-child { grid-column: span 2; }
+  .or-photos figure:first-child img { aspect-ratio: 4 / 3; object-position: 50% 30%; }
+}
