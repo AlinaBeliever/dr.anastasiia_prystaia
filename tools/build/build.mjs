@@ -452,7 +452,7 @@ ${A.facts.map((x) => `          <div><dt>${txt(x.title)}</dt><dd>${rich(x.text)}
     </div>
     <p class="ops-lead"><strong>Маю один з найбільших досвідів лікування ректовагінальних нориць та OASIS</strong> (Obstetric Anal Sphincter Injuries, акушерські ушкодження анального сфінктера).</p>
     <div class="ops-grid">
-${D.OPS.map(([t, l], i) => `      <details class="ops"><summary>${t}</summary><ul>${l.map((x) => `<li>${x}</li>`).join("")}</ul>${t === "Геморой" ? `<p class="ops__more">Щоб краще розумітись в проблемі геморою, запрошую переглянути лекцію — <button type="button" class="ops__link" data-wopen="w-gemoroi">вебінар «Геморой»</button>.</p>` : ""}</details>`).join("\n")}
+${D.OPS.map(([t, l], i) => `      <details class="ops${i === 0 ? " ops--olive" : ""}"><summary>${t}</summary><ul>${l.map((x) => `<li>${x}</li>`).join("")}</ul>${t === "Геморой" ? `<p class="ops__more">Щоб краще розумітись в проблемі геморою, запрошую переглянути лекцію — <button type="button" class="ops__link" data-wopen="w-gemoroi">вебінар «Геморой»</button>.</p>` : ""}</details>`).join("\n")}
     </div>
     <div class="or-photos">
       <figure data-reveal><img src="assets/img/or-operating-800.webp" width="800" height="1067" loading="lazy" decoding="async" alt="Анастасія Пристая оперує в операційній"></figure>
