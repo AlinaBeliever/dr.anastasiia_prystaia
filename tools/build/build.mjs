@@ -272,8 +272,8 @@ ${A.facts.map((x) => `          <div><dt>${txt(x.title)}</dt><dd>${rich(x.text)}
     </div>
     <figure class="hero__figure" data-reveal style="--d:.2s">
       <picture>
-        <source type="image/webp" srcset="assets/img/hero-mirror-560.webp 560w, assets/img/hero-mirror-960.webp 960w" sizes="(min-width: 900px) 520px, 100vw">
-        <img src="assets/img/hero-mirror-960.webp" width="960" height="1280" alt="Анастасія Пристая перед операцією біля дзеркала, у квітчастій шапочці й масці" fetchpriority="high" decoding="async">
+        <source type="image/webp" srcset="assets/img/hero-studio-560.webp 560w, assets/img/hero-studio-960.webp 960w" sizes="(min-width: 900px) 520px, 100vw">
+        <img src="assets/img/hero-studio-960.webp" width="960" height="1280" alt="Анастасія Пристая — лікарка-проктолог, портрет" fetchpriority="high" decoding="async">
       </picture>
     </figure>
   </div>
