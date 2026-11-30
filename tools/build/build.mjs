@@ -257,14 +257,14 @@ ${A.facts.map((x) => `          <div><dt>${txt(x.title)}</dt><dd>${rich(x.text)}
       <p class="hero__lede" data-reveal style="--d:.3s"><span>Консультую без&nbsp;сорому, без&nbsp;болю, комфортно та&nbsp;приватно.</span> <span>Чоловіків та жінок 18 – 100+ років.</span></p>
       <p class="hero__more" data-reveal style="--d:.38s"><span>Оперую весь обсяг проктологічних втручань останні 15 років,</span> <span>виконую 300+ операцій на рік, але <strong>ЗАВЖДИ ПО ПОКАЗАХ</strong>.</span></p>
       <p class="hero__quote" data-reveal style="--d:.42s">Краща операція це та, яку вдалось не зробити.</p>
-      <div class="hero__meta">
-        <p class="hero__where" data-reveal style="--d:.46s">Приймаю в Києві, очно та онлайн.</p>
-        <p class="hero__ig" data-reveal style="--d:.5s"><a class="ig-link" href="${D.IG}" rel="noopener" target="_blank">${IG_ICON}<span class="ig-nick">@dr.anastasiia_prystaia</span></a></p>
-        <p class="hero__ig" data-reveal style="--d:.54s"><a class="ig-link" href="${D.DIARY_URL}" rel="noopener" target="_blank">${TG_ICON}<span class="ig-nick">Telegram-канал «Щоденник проктолога»</span></a> <small class="hero__tg-note">— не для слабкодухих</small></p>
-      </div>
       <div class="hero__cta" data-reveal style="--d:.45s">
         <a class="btn" href="#zapys">Записатись на консультацію</a>
         <a class="btn btn--ghost" href="#learn">Придбати вебінари</a>
+      </div>
+      <div class="hero__meta">
+        <p class="hero__where" data-reveal style="--d:.46s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Приймаю в Києві, очно та онлайн.</p>
+        <p class="hero__ig" data-reveal style="--d:.5s"><a class="ig-link" href="${D.IG}" rel="noopener" target="_blank">${IG_ICON}<span class="ig-nick">@dr.anastasiia_prystaia</span></a></p>
+        <p class="hero__ig" data-reveal style="--d:.54s"><a class="ig-link" href="${D.DIARY_URL}" rel="noopener" target="_blank">${TG_ICON}<span class="ig-nick">Telegram-канал «Щоденник проктолога»</span></a> <small class="hero__tg-note">— не для слабкодухих</small></p>
       </div>
     </div>
     <figure class="hero__figure" data-reveal style="--d:.2s">
@@ -272,7 +272,6 @@ ${A.facts.map((x) => `          <div><dt>${txt(x.title)}</dt><dd>${rich(x.text)}
         <source type="image/webp" srcset="assets/img/hero-cap-640.webp 640w, assets/img/hero-cap-1080.webp 1080w" sizes="(min-width: 900px) 520px, 100vw">
         <img src="assets/img/hero-cap-1080.webp" width="1080" height="1080" alt="Анастасія Пристая в лайм-зеленій хірургічній шапочці, синій формі та лаймових рукавичках" fetchpriority="high" decoding="async">
       </picture>
-      <figcaption>15 років у проктології. 300+ операцій на рік — завжди за показами</figcaption>
     </figure>
   </div>
 </section>
@@ -450,7 +449,7 @@ ${A.facts.map((x) => `          <div><dt>${txt(x.title)}</dt><dd>${rich(x.text)}
     </div>
     <p class="ops-lead"><strong>Маю один з найбільших досвідів лікування ректовагінальних нориць та OASIS</strong> (Obstetric Anal Sphincter Injuries, акушерські ушкодження анального сфінктера).</p>
     <div class="ops-grid">
-${D.OPS.map(([t, l], i) => `      <details class="ops${i === 0 ? " ops--accent" : ""}"><summary>${t}</summary><ul>${l.map((x) => `<li>${x}</li>`).join("")}</ul>${t === "Геморой" ? `<p class="ops__more">Щоб краще розумітись в проблемі геморою, запрошую переглянути лекцію — <button type="button" class="ops__link" data-wopen="w-gemoroi">вебінар «Геморой»</button>.</p>` : ""}</details>`).join("\n")}
+${D.OPS.map(([t, l], i) => `      <details class="ops"><summary>${t}</summary><ul>${l.map((x) => `<li>${x}</li>`).join("")}</ul>${t === "Геморой" ? `<p class="ops__more">Щоб краще розумітись в проблемі геморою, запрошую переглянути лекцію — <button type="button" class="ops__link" data-wopen="w-gemoroi">вебінар «Геморой»</button>.</p>` : ""}</details>`).join("\n")}
     </div>
   </div>
 </section>

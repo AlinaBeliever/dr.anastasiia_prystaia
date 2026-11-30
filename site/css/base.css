@@ -288,10 +288,6 @@ a:hover { text-decoration-thickness: 2px; }
 .hero__ig { margin-top: var(--sp-3); }
 .hero__tg-note { color: var(--text-muted); font-size: var(--fs-sm); }
 /* Операції: перший блок (ректовагінальні нориці та OASIS) виділено кольором */
-.ops--accent { background: var(--ink-800); border-color: var(--ink-800); color: var(--cream-50); }
-.ops--accent summary::after { color: var(--lime-500); }
-.ops--accent li { color: #ece6d8; }
-.ops--accent li::before { background: var(--lime-500); }
 .ops__more { padding-bottom: var(--sp-4); font-size: var(--fs-sm); color: var(--text-soft); }
 .ops__link { padding: 0; border: 0; background: none; font: inherit; color: var(--voice); text-decoration: underline; cursor: pointer; }
 .hero__where { margin-top: var(--sp-3); font-weight: 600; }

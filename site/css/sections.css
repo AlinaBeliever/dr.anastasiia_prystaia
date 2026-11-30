@@ -668,3 +668,14 @@ input[type="range"]:focus-visible { outline: 3px solid var(--lime-500); outline-
   .hero__cta { display: grid; grid-template-columns: minmax(0, 1fr); justify-self: stretch; gap: var(--sp-2); margin-top: var(--sp-4); }
   .hero__cta .btn { justify-content: center; min-height: 3rem; }
 }
+
+/* ---------- Геро: контакти під кнопками — один рядок дрібного тексту з іконками ---------- */
+.hero .hero__meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-5); margin-top: 0; font-size: var(--fs-sm); color: var(--ink-soft); }
+.hero .hero__meta p { margin: 0; display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.15rem 0.5rem; }
+.hero .hero__where { font-weight: 400; }
+.hero .hero__meta svg { width: 1.15rem; height: 1.15rem; flex: none; color: var(--muted-on-light); }
+.hero .hero__meta .ig-link { gap: 0.5rem; text-decoration: none; }
+.hero .hero__meta .ig-nick { color: var(--ink-800); font-weight: 600; text-decoration: none; }
+.hero .hero__meta .ig-link:hover .ig-nick { text-decoration: underline; }
+.hero .hero__tg-note { font-size: inherit; font-style: italic; color: var(--muted-on-light); }
+@media (max-width: 639.98px) { .hero .hero__meta { margin-top: var(--sp-4); } }
