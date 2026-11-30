@@ -690,8 +690,6 @@ input[type="range"]:focus-visible { outline: 3px solid var(--lime-500); outline-
 .or-photos img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: var(--r-lg); }
 @media (max-width: 639.98px) {
   .or-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-3); }
-  .or-photos figure:first-child { grid-column: span 2; }
-  .or-photos figure:first-child img { aspect-ratio: 4 / 3; object-position: 50% 30%; }
 }
 
 /* ---------- YouTube-обкладинка замість важкого плеєра ---------- */
