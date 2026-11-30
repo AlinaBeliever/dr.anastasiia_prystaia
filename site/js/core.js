@@ -115,3 +115,15 @@ document.addEventListener("click", (e) => {
   f.referrerPolicy = "strict-origin-when-cross-origin";
   b.replaceWith(f);
 });
+
+// Після оновлення сторінки — завжди на самий верх (а не туди, де гортали, чи до якоря з адреси)
+(() => {
+  const nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+  const isReload = nav ? nav.type === "reload" : performance.navigation && performance.navigation.type === 1;
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  if (!isReload) return;
+  if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+  const top = () => window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  top();
+  addEventListener("load", top, { once: true });
+})();
