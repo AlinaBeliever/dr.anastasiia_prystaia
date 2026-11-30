@@ -6,7 +6,25 @@
 .about, .prep, .paths, .waitlist, .two-col, .cards3, .honest-grid, .step, .steps-long li { grid-template-columns: minmax(0, 1fr); }
 .steps-long li { grid-template-columns: 4.5rem minmax(0, 1fr); }
 
-/* HERO — див. блок «HERO» наприкінці файлу */
+/* =============== HERO: лист від лікарки, фото праворуч =============== */
+.hero { background: var(--cream-50); color: var(--ink-800); }
+.hero__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); padding-block: clamp(1.5rem, 1rem + 2vw, 3rem) clamp(2.5rem, 1.5rem + 3vw, 4.5rem); align-items: start; }
+.hero__copy { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); justify-items: start; max-width: 46rem; min-width: 0; }
+.hero .kicker { font-size: var(--fs-xs); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); }
+.hero h1 { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.75rem, 1.2rem + 2.2vw, 2.9rem); line-height: 1.1; letter-spacing: -0.02em; overflow-wrap: anywhere; hyphens: manual; }
+.hero__letter { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; gap: var(--sp-3); font-size: var(--fs-base); line-height: 1.6; color: var(--ink-soft); }
+.hero__signature { font-family: var(--font-display); font-style: italic; font-size: 2rem; line-height: 1; color: var(--voice); transform: rotate(-3deg); transform-origin: left; }
+.hero__cta { display: flex; flex-wrap: wrap; min-width: 0; gap: var(--sp-3); align-items: center; margin-top: var(--sp-2); }
+.hero__cta .link-arrow { text-align: left; }
+.hero__figure { margin: 0; display: grid; gap: var(--sp-3); }
+.hero__figure img { width: 100%; height: auto; aspect-ratio: 4 / 5; max-height: 34rem; object-fit: cover; object-position: 50% 20%; display: block; }
+.hero__figure figcaption { font-size: var(--fs-sm); color: var(--ink-soft); }
+@media (min-width: 900px) {
+  .hero__grid { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: var(--sp-6); align-items: center; }
+  .hero__copy { gap: var(--sp-4); align-self: center; padding-bottom: var(--sp-6); }
+  .hero__cta { margin-top: var(--sp-4); }
+  .hero__figure { max-width: 34rem; justify-self: end; width: 100%; }
+}
 
 /* =============== ПОВЗУНОК «НАСКІЛЬКИ ВАМ СТРАШНО?» =============== */
 .sky {
@@ -537,6 +555,7 @@ input[type="range"]:focus-visible { outline: 3px solid var(--lime-500); outline-
 .video-card .small { color: var(--text-muted); font-size: var(--fs-sm); }
 
 /* =============== ДОДАТКИ: геро-лід, Instagram, чернетка для асистента =============== */
+.hero__lede { font-size: var(--fs-lg); line-height: 1.5; color: var(--ink-soft); max-width: 46rem; }
 .ig-link { display: inline-flex; align-items: center; gap: 0.55rem; }
 .ig-link svg { width: 1.35em; height: 1.35em; flex: none; }
 .ig-nick { color: var(--lime-500); font-weight: 700; }
@@ -596,6 +615,8 @@ input[type="range"]:focus-visible { outline: 3px solid var(--lime-500); outline-
 .schedule dd span { display: block; font-weight: 400; font-size: var(--fs-sm); color: var(--text-soft); }
 .video-card__frame--img { background: var(--ink-800); }
 .video-card__frame--img img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.hero__ig .ig-link { color: var(--ink-800); }
+.hero__ig .ig-nick { text-decoration-color: var(--voice); }
 
 /* ---------- Збір ---------- */
 .zbir { padding-block: var(--sp-7) var(--section-y); background: var(--cream-50); }
@@ -607,102 +628,43 @@ input[type="range"]:focus-visible { outline: 3px solid var(--lime-500); outline-
 .zbir__copy p:not(.kicker) { color: #efe9db; max-width: 34rem; }
 .zbir__btn { --btn-bg: var(--sand-300); --btn-bg-hover: var(--cream-50); --btn-text: var(--ink-900); --btn-dot: var(--terra-600); justify-self: start; }
 @media (min-width: 800px) { .zbir__card { grid-template-columns: auto 1fr auto; gap: var(--sp-6); } }
+.hero__ig .ig-nick { color: var(--ink-800); }
 
 .path .note--lg { font-size: var(--fs-base); line-height: 1.6; }
 .podcast-cover { display: block; width: min(100%, 20rem); border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; }
 .podcast-cover img { display: block; width: 100%; height: auto; }
 
+.hero__lede span { display: block; }
+
+/* ---------- Геро на ноутбуці: той самий текст, менше рядків і висоти ---------- */
+@media (min-width: 1100px) {
+  .hero__grid { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); padding-block: 2rem 2.5rem; }
+  .hero__copy { gap: var(--sp-5); max-width: none; padding-bottom: 0; }
+  .hero h1 { font-size: clamp(2rem, 0.8rem + 1.75vw, 2.45rem); line-height: 1.15; }
+  .hero__lede, .hero__more { font-size: var(--fs-base); }
+  .hero__lede span { white-space: nowrap; }
+  .hero__more, .hero__quote { margin-top: 0; }
+  .hero__quote { font-size: 1.35rem; }
+  .hero__meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-5); }
+  .hero__meta p { margin: 0; }
+  .hero__cta { margin-top: 0; }
+}
 
 /* ---------- Телефон: кнопки вебінарів в один ряд, компактне геро ---------- */
 @media (max-width: 639.98px) {
   .wcard__actions { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-2); }
   .wcard__actions .btn { justify-self: stretch; justify-content: center; padding-inline: .5rem; gap: .4rem; font-size: var(--fs-sm); }
 
+  .hero__grid { padding-block: 1.25rem 2rem; gap: var(--sp-5); }
+  .hero__copy { gap: 0; }
+  .hero h1 { font-size: clamp(1.5rem, 0.5rem + 4.6vw, 2rem); line-height: 1.16; text-wrap: balance; }
+  .hero__lede, .hero__more { font-size: .9375rem; line-height: 1.5; }
+  .hero__lede { margin-top: var(--sp-4); }
+  .hero__lede span { text-wrap: balance; }
+  .hero__more { margin-top: var(--sp-3); }
+  .hero__quote { margin-top: var(--sp-4); padding-left: var(--sp-3); border-left: 3px solid var(--lime-500); font-size: 1.125rem; line-height: 1.35; text-wrap: balance; }
+  .hero__meta { display: grid; gap: var(--sp-2); margin-top: var(--sp-4); font-size: .9375rem; }
+  .hero__meta p { margin: 0; }
+  .hero__cta { display: grid; grid-template-columns: minmax(0, 1fr); justify-self: stretch; gap: var(--sp-2); margin-top: var(--sp-4); }
+  .hero__cta .btn { justify-content: center; min-height: 3rem; }
 }
-
-/* =============== ФОТО-КОМПОНЕНТ (незалежний від кадру) =============== */
-/* .photo--framed — у рамці (за замовчуванням); .photo--cutout — зображення з прозорістю, без рамки.
-   Точка фокуса: style="--photo-position: 50% 20%". */
-.photo { position: relative; margin: 0; aspect-ratio: 4 / 5; border-radius: 999px 999px 24px 24px; }
-.photo picture, .photo img { display: block; width: 100%; height: 100%; }
-.photo picture { border-radius: inherit; overflow: hidden; }
-.photo img { object-fit: cover; object-position: var(--photo-position, 50% 20%); border-radius: inherit; }
-.photo--framed { background: var(--accent-soft); outline: 1px solid color-mix(in srgb, var(--navy) 22%, transparent); outline-offset: 10px; }
-.photo--cutout { border-radius: 0; background: none; outline: 0; }
-.photo--cutout img { object-fit: contain; object-position: var(--photo-position, 50% 100%); }
-
-/* =============== HERO =============== */
-.hero { background: var(--bg); color: var(--text); }
-.hero__wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); padding-block: clamp(1.75rem, 1rem + 2.5vw, 4rem) var(--sp-5); }
-.hero__photo { width: min(100%, 17rem); }
-.hero__copy { display: grid; justify-items: start; gap: clamp(1.25rem, 1rem + 0.6vw, 1.75rem); min-width: 0; }
-.hero h1 { max-width: 16em; font-family: var(--font-hero); font-weight: 500; font-size: clamp(2.2rem, 3.8vw, 3.4rem); line-height: 1.08; letter-spacing: -0.015em; color: var(--navy); text-wrap: balance; }
-.hero__lede { max-width: 40ch; font-size: var(--fs-lg); line-height: 1.5; font-weight: 500; color: var(--navy); }
-.hero__more { max-width: 50ch; line-height: 1.6; color: var(--text-soft); }
-.hero__more strong { font-weight: 700; color: var(--navy); }
-
-/* тонке підкреслення-маркер лише на «ЗАВЖДИ ПО ПОКАЗАХ»; малюється раз при завантаженні */
-.mk { background: linear-gradient(var(--accent), var(--accent)) no-repeat 0 100% / 100% 3px; padding-bottom: 2px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
-@media (prefers-reduced-motion: no-preference) {
-  .js .mk { background-size: 0% 3px; animation: mk-draw 0.8s var(--ease-out) 0.3s forwards; }
-}
-@keyframes mk-draw { to { background-size: 100% 3px; } }
-
-/* цитата курсивним серіфом + підпис з логотипа під нею — у текстовій колонці */
-.hero__quote { margin: var(--sp-2) 0 0; }
-.hero__quote p { max-width: 26ch; font-family: var(--font-display); font-style: italic; font-weight: 500; font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.625rem); line-height: 1.3; color: var(--navy); }
-.hero__sig { display: block; width: 8.5rem; height: auto; margin-top: var(--sp-2); fill: var(--navy); opacity: 0.75; }
-
-/* кнопки — один ряд, однакова висота */
-.btn--accent { --btn-bg: var(--accent); --btn-bg-hover: var(--accent-hover); --btn-text: var(--navy); --btn-dot: var(--navy); }
-.hero__cta { display: flex; flex-wrap: nowrap; align-items: stretch; gap: var(--sp-3); }
-.hero__cta .btn { min-height: 3.25rem; padding-inline: 1.4rem; white-space: nowrap; }
-.hero__cta .btn--ghost { --_fg: var(--navy); }
-
-/* контакти — один рядок дрібного тексту з іконками */
-.hero__contacts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-5); font-size: var(--fs-xs); color: var(--text-soft); }
-.hero__contacts li { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.15rem 0.4rem; }
-.hero__contacts svg { width: 1.05rem; height: 1.05rem; flex: none; color: var(--accent); }
-.hero__contacts a { display: inline-flex; align-items: center; gap: 0.4rem; color: var(--navy); font-weight: 600; text-decoration: none; }
-.hero__contacts a:hover { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; }
-.hero__contacts small { font-size: inherit; font-style: italic; color: var(--text-muted); }
-
-@media (max-width: 639.98px) {
-  .hero__cta { display: grid; grid-template-columns: minmax(0, 1fr); width: 100%; }
-  .hero__cta .btn { width: 100%; white-space: normal; }
-}
-@media (min-width: 900px) {
-  .hero__wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 26rem); column-gap: clamp(2rem, 1rem + 4vw, 6rem); align-items: center; padding-bottom: clamp(2rem, 1rem + 2vw, 3.5rem); }
-  .hero__copy { grid-column: 1; grid-row: 1; }
-  .hero__photo { grid-column: 2; grid-row: 1; width: 100%; justify-self: end; }
-}
-@media (min-width: 900px) and (max-width: 1199.98px) {
-  .hero__cta .btn { font-size: var(--fs-sm); padding-inline: 1.1rem; }
-  .hero__wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 20rem); }
-}
-
-/* =============== РИТМ І ТИПОГРАФІКА: 3 стилі — serif-заголовки, sans-текст, italic-акцент =============== */
-h1, h2, h3 { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.01em; line-height: 1.12; }
-h3 { line-height: 1.25; }
-.section-head > * { max-width: 55ch; }
-.section-head > h2 { max-width: 22ch; }
-.about__copy p, .prose p, .callout p, .faq__a p { max-width: 55ch; }
-.btn, .link-arrow, .faq summary, .ops summary, .kicker b { font-weight: 600; }
-.ig-link, .ig-nick { text-decoration: none; }
-
-/* Про мене: факти — сітка карток */
-@media (min-width: 768px) {
-  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-3); margin-top: var(--sp-2); }
-  .facts > div, .facts > div:first-child { padding: var(--sp-4) var(--sp-5); border: 1px solid var(--line); border-radius: var(--r-md); background: rgb(248 242 230 / 0.04); align-content: start; }
-}
-
-/* Акордеони (Підготовка) */
-.acc { margin-top: var(--sp-3); background: var(--card); border: 1px solid var(--line); border-radius: var(--r-md); }
-.acc:first-of-type { margin-top: var(--sp-6); }
-.acc[open] { border-color: var(--ink-800); }
-.acc > summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: var(--sp-3); padding: var(--sp-4) var(--sp-5); font-family: var(--font-display); font-weight: 600; font-size: var(--fs-lg); line-height: 1.3; }
-.acc > summary::-webkit-details-marker { display: none; }
-.acc > summary::after { content: "+"; flex: none; font-family: var(--font-body); font-size: 1.4rem; line-height: 1; color: var(--voice); }
-.acc[open] > summary::after { content: "–"; }
-.acc__body { padding: 0 var(--sp-5) var(--sp-5); display: grid; gap: var(--sp-3); color: var(--text-soft); }
-.acc .skip-prep { margin-top: 0; }
