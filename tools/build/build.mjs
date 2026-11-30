@@ -461,6 +461,7 @@ ${D.OPS.map(([t, l], i) => `      <details class="ops${i === 0 ? " ops--olive" :
       <figure data-reveal><img src="assets/img/or-floral-800.webp" width="800" height="1067" loading="lazy" decoding="async" alt="Анастасія Пристая оперує в квітчастій шапочці"></figure>
       <figure data-reveal style="--d:.08s"><img src="assets/img/or-scrub-800.webp" width="800" height="1067" loading="lazy" decoding="async" alt="Анастасія Пристая готується до операції"></figure>
       <figure data-reveal style="--d:.16s"><img src="assets/img/or-loupes-800.webp" width="800" height="1067" loading="lazy" decoding="async" alt="Анастасія Пристая під час операції в хірургічній оптиці"></figure>
+      <figure data-reveal><img src="assets/img/or-mirror-800.webp" width="800" height="1067" loading="lazy" decoding="async" alt="Анастасія Пристая перед операцією, відображення в дзеркалі"></figure>
     </div>
   </div>
 </section>

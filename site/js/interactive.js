@@ -214,23 +214,46 @@
   });
 })();
 
-// Фото з операційної: стрічка (2 фото на телефоні, 3 ширше), сама зсувається на одне фото кожні 2 с
+// Фото з операційної: стрічка (2 фото на телефоні, 3 ширше), гортається по колу — кожні 2 с на одне фото.
+// Для безкінечного кола в кінець додаються копії фото (приховані від екранних читачів);
+// коли стрічка доходить до копій, вона непомітно перестрибує на ті самі місця в оригінальному ряду.
 (function () {
   var strip = document.querySelector(".or-photos");
   if (!strip) return;
+  var originals = Array.prototype.slice.call(strip.children);
+  if (originals.length < 2) return;
+  originals.forEach(function (f) {
+    var c = f.cloneNode(true);
+    c.setAttribute("aria-hidden", "true");
+    c.removeAttribute("data-reveal");
+    var im = c.querySelector("img");
+    if (im) im.alt = "";
+    strip.appendChild(c);
+  });
   var mqCalm = window.matchMedia("(prefers-reduced-motion: reduce)");
-  var pausedUntil = 0;
+  var pausedUntil = 0, wrapTimer = 0;
+  function stepW() {
+    var gap = parseFloat(getComputedStyle(strip).columnGap) || 0;
+    return originals[0].getBoundingClientRect().width + gap;
+  }
+  function setW() { return stepW() * originals.length; }
+  // якщо заїхали в копії — миттєво назад на рівно один «оригінальний ряд»: картинка та сама, стрибка не видно
+  function wrap() {
+    var sw = setW();
+    if (strip.scrollLeft >= sw - 2) {
+      var snap = strip.style.scrollSnapType;
+      strip.style.scrollSnapType = "none";
+      strip.scrollLeft -= sw;
+      strip.style.scrollSnapType = snap;
+    }
+  }
+  strip.addEventListener("scroll", function () { clearTimeout(wrapTimer); wrapTimer = setTimeout(wrap, 120); }, { passive: true });
   function onScreen() { var r = strip.getBoundingClientRect(); return r.bottom > 0 && r.top < window.innerHeight; }
   function step() {
     if (mqCalm.matches || !onScreen() || Date.now() < pausedUntil || document.hidden) return;
-    var fig = strip.querySelector("figure");
-    if (!fig) return;
-    var gap = parseFloat(getComputedStyle(strip).columnGap) || 0;
-    var w = fig.getBoundingClientRect().width + gap;
-    var atEnd = strip.scrollLeft + strip.clientWidth >= strip.scrollWidth - 4;
-    strip.scrollTo({ left: atEnd ? 0 : strip.scrollLeft + w, behavior: "smooth" });
+    wrap();
+    strip.scrollTo({ left: strip.scrollLeft + stepW(), behavior: "smooth" });
   }
-  // пауза, поки людина гортає сама
   ["touchstart", "pointerdown", "wheel"].forEach(function (ev) {
     strip.addEventListener(ev, function () { pausedUntil = Date.now() + 5000; }, { passive: true });
   });
