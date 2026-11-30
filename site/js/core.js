@@ -102,3 +102,16 @@
   ["pointerdown", "touchstart", "focusin", "mouseover", "click"].forEach((ev) =>
     document.addEventListener(ev, (e) => { const a = e.target.closest && e.target.closest("a[data-tg]"); if (a) arm(a); }, { passive: true, capture: true }));
 })();
+
+// YouTube: справжній плеєр вантажиться лише після натискання на обкладинку
+document.addEventListener("click", (e) => {
+  const b = e.target.closest && e.target.closest(".yt-facade");
+  if (!b) return;
+  const f = document.createElement("iframe");
+  f.src = "https://www.youtube-nocookie.com/embed/" + b.dataset.yt + "?autoplay=1";
+  f.title = b.dataset.title || "Відео";
+  f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+  f.allowFullscreen = true;
+  f.referrerPolicy = "strict-origin-when-cross-origin";
+  b.replaceWith(f);
+});

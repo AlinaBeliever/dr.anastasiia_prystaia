@@ -31,6 +31,9 @@ const TG_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stro
 const STAR_DIVIDER = `<svg class="divider" viewBox="0 0 320 40" aria-hidden="true" focusable="false"><line x1="20" y1="26" x2="80" y2="12"/><line x1="80" y1="12" x2="150" y2="28"/><line x1="150" y1="28" x2="220" y2="10"/><line x1="220" y1="10" x2="300" y2="24"/><circle cx="20" cy="26" r="3"/><circle cx="80" cy="12" r="2.5"/><circle cx="150" cy="28" r="3.5"/><circle cx="220" cy="10" r="2.5"/><circle cx="300" cy="24" r="3"/></svg>`;
 const PAGE_STARS = `<svg class="page-hero__stars" viewBox="0 0 300 200" aria-hidden="true" focusable="false"><g stroke="#e0cca9" stroke-width="1" opacity=".5"><line x1="30" y1="150" x2="90" y2="70"/><line x1="90" y1="70" x2="170" y2="100"/><line x1="170" y1="100" x2="230" y2="30"/><line x1="170" y1="100" x2="270" y2="150"/></g><g fill="#d4b574"><circle cx="30" cy="150" r="3.5"/><circle cx="90" cy="70" r="4.5"/><circle cx="170" cy="100" r="3"/><circle cx="230" cy="30" r="3.5"/><circle cx="270" cy="150" r="4"/></g></svg>`;
 
+// YouTube без важкого плеєра: обкладинка з кнопкою, а iframe вставляє js/core.js після кліку
+const ytFacade = (id, title) => `<div class="video-card__frame"><button class="yt-facade" type="button" data-yt="${id}" data-title="${txt(title)}" aria-label="Відтворити відео: ${txt(title)}"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" width="480" height="360" loading="lazy" decoding="async" alt=""><span class="yt-facade__play" aria-hidden="true"></span></button></div>`;
+
 // ---------------- Спільні шматки ----------------
 function head({ root, title, desc, path: p, ld = [], noindexNote = false, ogType = "website", extraHead = "" }) {
   const url = D.SITE + p;
@@ -75,7 +78,7 @@ function header(root, cur) {
   const a = (href, text, key) => `<li><a class="nav__link" href="${href}"${cur === key ? ' aria-current="page"' : ""}>${text}</a></li>`;
   return `<header class="site-header">
   <div class="container">
-    <a class="logo" href="${root || "./"}" aria-label="Dr. Prystaia — proctology, на головну"><img class="logo__img" src="${root}assets/img/logo-bone.png" width="800" height="341" alt="Dr. Prystaia — proctology"></a>
+    <a class="logo" href="${root || "./"}" aria-label="Dr. Prystaia — proctology, на головну"><img class="logo__img" src="${root}assets/img/logo-bone-400.webp" width="400" height="171" alt="Dr. Prystaia — proctology"></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Меню"><span></span></button>
     <nav class="nav" id="site-nav" aria-label="Основна навігація">
       <ul class="nav__list">
@@ -107,7 +110,7 @@ function footer(root) {
   <div class="container">
     <div class="footer-grid">
       <div>
-        <a class="logo" href="${root || "./"}" aria-label="На головну"><img class="logo__img" src="${root}assets/img/logo-bone.png" width="800" height="341" alt="Dr. Prystaia — proctology"></a>
+        <a class="logo" href="${root || "./"}" aria-label="На головну"><img class="logo__img" src="${root}assets/img/logo-bone-400.webp" width="400" height="171" alt="Dr. Prystaia — proctology"></a>
         <p style="margin-top:1rem;max-width:26rem;color:var(--muted-on-dark)">Анастасія Пристая — лікар-хірург, колопроктолог. Очні консультації в Києві, онлайн-бесіди в Telegram.</p>
         <p style="margin-top:.75rem"><a class="ig-link" href="${D.IG}" rel="noopener" target="_blank">${IG_ICON}<span class="ig-nick">@dr.anastasiia_prystaia</span></a></p>
         <p style="margin-top:.75rem;max-width:26rem">${D.DIARY_URL ? `<a class="ig-link" href="${D.DIARY_URL}" rel="noopener" target="_blank">${TG_ICON}<span class="ig-nick">Telegram: «Щоденник проктолога»</span></a>` : `<span class="ph">[ПОСИЛАННЯ НА TELEGRAM-КАНАЛ]</span> Telegram: «Щоденник проктолога»`}<br><small style="color:var(--muted-on-dark)">Не для слабкодухих.</small></p>
@@ -242,7 +245,7 @@ ${A.stats.map((x) => `          <li><b>${txt(x.value)}</b><span>${rich(x.text)}<
 ${A.facts.map((x) => `          <div><dt>${txt(x.title)}</dt><dd>${rich(x.text)}</dd></div>`).join("\n")}
         </dl>` : "";
   const book = `
-        <div class="book" data-reveal>${fs.existsSync(path.join(OUT, "assets/img/book-cover.webp")) ? `<img class="book__cover" src="assets/img/book-cover.webp" alt="Обкладинка книги «Треба трошки потерпіти»" loading="lazy" decoding="async">` : ""}<div><p class="kicker">Книга</p><h3>«Треба трошки потерпіти»</h3><p>Я — авторка цієї книги.</p>${D.BOOK_URL ? `<p><a class="btn btn--sm" href="${D.BOOK_URL}" target="_blank" rel="noopener">Купити у «Віхолі» ${ARROW}</a></p>` : `<p><span class="ph">[ПОСИЛАННЯ НА КНИГУ У «ВІХОЛІ»]</span></p>`}</div></div>`;
+        <div class="book" data-reveal>${fs.existsSync(path.join(OUT, "assets/img/book-cover.webp")) ? `<img class="book__cover" src="assets/img/book-cover-240.webp" width="240" height="328" alt="Обкладинка книги «Треба трошки потерпіти»" loading="lazy" decoding="async">` : ""}<div><p class="kicker">Книга</p><h3>«Треба трошки потерпіти»</h3><p>Я — авторка цієї книги.</p>${D.BOOK_URL ? `<p><a class="btn btn--sm" href="${D.BOOK_URL}" target="_blank" rel="noopener">Купити у «Віхолі» ${ARROW}</a></p>` : `<p><span class="ph">[ПОСИЛАННЯ НА КНИГУ У «ВІХОЛІ»]</span></p>`}</div></div>`;
   const B = D.BOOKING;
   const IP = B.inperson;
 
@@ -269,8 +272,8 @@ ${A.facts.map((x) => `          <div><dt>${txt(x.title)}</dt><dd>${rich(x.text)}
     </div>
     <figure class="hero__figure" data-reveal style="--d:.2s">
       <picture>
-        <source type="image/webp" srcset="assets/img/hero-portrait-bw-640.webp 640w, assets/img/hero-portrait-bw-1080.webp 1080w" sizes="(min-width: 900px) 520px, 100vw">
-        <img src="assets/img/hero-portrait-bw-1080.webp" width="1080" height="1440" alt="Анастасія Пристая, чорно-білий портрет у темному жакеті" fetchpriority="high" decoding="async">
+        <source type="image/webp" srcset="assets/img/hero-portrait-bw-560.webp 560w, assets/img/hero-portrait-bw-960.webp 960w" sizes="(min-width: 900px) 520px, 100vw">
+        <img src="assets/img/hero-portrait-bw-960.webp" width="960" height="1280" alt="Анастасія Пристая, чорно-білий портрет у темному жакеті" fetchpriority="high" decoding="async">
       </picture>
     </figure>
   </div>
@@ -532,7 +535,7 @@ ${D.OPS.map(([t, l], i) => `      <details class="ops"><summary>${t}</summary><u
       ${D.MEDIA.map((m, i) => {
         const yt = ytId(m.url);
         const frame = yt
-          ? `<div class="video-card__frame"><iframe src="https://www.youtube-nocookie.com/embed/${yt}" title="${txt(m.title)}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>`
+          ? `${ytFacade(yt, m.title)}`
           : m.image
             ? `<div class="video-card__frame video-card__frame--img"><img src="${asset(R, m.image)}" alt="" loading="lazy" decoding="async"></div>`
             : "";
@@ -816,7 +819,7 @@ function interviu() {
   const cards = D.INTERVIEWS.map((m, i) => {
     const yt = ytId(m.url);
     return `<figure class="video-card" data-reveal${i ? ` style="--d:${(i % 3) * 0.08}s"` : ""}>
-        ${yt ? `<div class="video-card__frame"><iframe src="https://www.youtube-nocookie.com/embed/${yt}" title="${txt(m.title)}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>` : ""}
+        ${yt ? `${ytFacade(yt, m.title)}` : ""}
         <figcaption><strong>${txt(m.title)}</strong>${m.source ? `<span class="small">${txt(m.source)}</span>` : ""}<a class="btn btn--sm video-card__watch" href="${esc(m.url)}" rel="noopener" target="_blank">Дивитись на YouTube</a></figcaption>
       </figure>`;
   }).join("\n      ");
