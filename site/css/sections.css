@@ -199,20 +199,14 @@ input[type="range"]:focus-visible { outline: 3px solid var(--lime-500); outline-
   .scene.is-live .step { grid-template-columns: 1fr minmax(0, 17rem); gap: var(--sp-8); }
   .scene.is-live .strip { height: 4.5rem; margin-bottom: var(--sp-6); }
 }
-@media (max-width: 899.98px) {
-  .scene.is-live .scene__pin { height: calc(100svh - var(--header-h) - var(--bar-h)); }
-  .scene.is-live .scene__foot { display: none; } /* кнопку запису дублює липка панель */
-}
+/* Телефон: липкої сцени немає (scene.js вмикає її лише від 900px) — компактний список карток */
 @media (max-width: 759.98px) {
-  .scene.is-live .step { gap: var(--sp-3); }
-  .scene.is-live .step__art { position: absolute; right: 0; top: -0.3rem; width: 5rem; }
-  .scene.is-live .step { position: relative; }
-  .scene.is-live .step__art::before, .scene.is-live .step__art::after { display: none; }
-  .scene.is-live .step__num { font-size: 2.6rem; }
-  .scene.is-live .step__body h3 { font-size: 1.45rem; padding-right: 5.5rem; }
-}
-@media (max-height: 600px) and (max-width: 759.98px) {
-  .scene.is-live .step__quip { display: none; }
+  .stage { gap: var(--sp-4); }
+  .step { position: relative; gap: var(--sp-3); padding: var(--sp-5) var(--sp-4); }
+  .step__art { position: absolute; right: var(--sp-4); top: var(--sp-4); width: 4.5rem; }
+  .step__art::before, .step__art::after { display: none; }
+  .step__num { font-size: 2.6rem; }
+  .step__body h3 { font-size: 1.4rem; padding-right: 5rem; }
 }
 
 /* =============== З ЧИМ ДО МЕНЕ ПРИЙТИ =============== */

@@ -55,7 +55,8 @@
     lines.forEach((l) => l.classList.remove("is-on"));
   };
   const evaluate = () => {
-    const ok = window.motionOK && window.motionOK() && window.innerHeight >= 520;
+    // На телефонах/планшетах липка сцена «тримає» скрол на кілька екранів — там показуємо звичайний список.
+    const ok = window.motionOK && window.motionOK() && window.innerWidth >= 900 && window.innerHeight >= 520;
     if (ok) enable(); else disable();
   };
 
