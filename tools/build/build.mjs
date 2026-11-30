@@ -269,8 +269,8 @@ ${A.facts.map((x) => `          <div><dt>${txt(x.title)}</dt><dd>${rich(x.text)}
     </div>
     <figure class="hero__figure" data-reveal style="--d:.2s">
       <picture>
-        <source type="image/webp" srcset="assets/img/hero-cap-640.webp 640w, assets/img/hero-cap-1080.webp 1080w" sizes="(min-width: 900px) 520px, 100vw">
-        <img src="assets/img/hero-cap-1080.webp" width="1080" height="1080" alt="Анастасія Пристая в лайм-зеленій хірургічній шапочці, синій формі та лаймових рукавичках" fetchpriority="high" decoding="async">
+        <source type="image/webp" srcset="assets/img/hero-portrait-640.webp 640w, assets/img/hero-portrait-1080.webp 1080w" sizes="(min-width: 900px) 520px, 100vw">
+        <img src="assets/img/hero-portrait-1080.webp" width="1080" height="1441" alt="Анастасія Пристая в блакитній медичній формі" fetchpriority="high" decoding="async">
       </picture>
     </figure>
   </div>
@@ -450,6 +450,10 @@ ${A.facts.map((x) => `          <div><dt>${txt(x.title)}</dt><dd>${rich(x.text)}
     <p class="ops-lead"><strong>Маю один з найбільших досвідів лікування ректовагінальних нориць та OASIS</strong> (Obstetric Anal Sphincter Injuries, акушерські ушкодження анального сфінктера).</p>
     <div class="ops-grid">
 ${D.OPS.map(([t, l], i) => `      <details class="ops"><summary>${t}</summary><ul>${l.map((x) => `<li>${x}</li>`).join("")}</ul>${t === "Геморой" ? `<p class="ops__more">Щоб краще розумітись в проблемі геморою, запрошую переглянути лекцію — <button type="button" class="ops__link" data-wopen="w-gemoroi">вебінар «Геморой»</button>.</p>` : ""}</details>`).join("\n")}
+    </div>
+    <div class="or-photos">
+      <figure data-reveal><img src="assets/img/or-operating-800.webp" width="800" height="1067" loading="lazy" decoding="async" alt="Анастасія Пристая оперує в операційній"></figure>
+      <figure data-reveal style="--d:.08s"><img src="assets/img/or-prep-800.webp" width="800" height="1067" loading="lazy" decoding="async" alt="Анастасія Пристая в операційній перед втручанням"></figure>
     </div>
   </div>
 </section>
