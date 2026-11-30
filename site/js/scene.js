@@ -63,7 +63,7 @@
     if (!live) return;
     const i = Number(nd.dataset.goto);
     const top = window.scrollY + scene.getBoundingClientRect().top - header() + ((i + 0.5) / n) * range();
-    window.scrollTo({ top, behavior: window.motionOK() ? "smooth" : "auto" });
+    window.scrollTo({ top, behavior: "instant" });
   }));
 
   window.addEventListener("scroll", onScroll, { passive: true });
