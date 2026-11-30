@@ -702,13 +702,13 @@ input[type="range"]:focus-visible { outline: 3px solid var(--lime-500); outline-
 .yt-facade__play::after { content: ""; position: absolute; left: 50%; top: 50%; transform: translate(-35%, -50%); border-style: solid; border-width: 0.6rem 0 0.6rem 1rem; border-color: transparent transparent transparent var(--cream-50); }
 .yt-facade:hover .yt-facade__play { background: #ff0033; }
 
-/* «Операції при даних патологіях» — виділено оливковим */
-.ops--olive { background: var(--terra-600); border-color: var(--terra-600); color: var(--cream-50); }
-.ops--olive summary::after { color: var(--sand-300); }
-.ops--olive li { color: #f1ecdf; }
-.ops--olive li::before { background: var(--sand-300); }
+/* «Операції при даних патологіях» — виділено пісочним (#E0CCA9, як на решті сайту) */
+.ops--olive { background: var(--sand-300); border-color: var(--sand-300); color: var(--ink-800); }
+.ops--olive summary::after { color: var(--ink-800); }
+.ops--olive li { color: var(--ink-800); }
+.ops--olive li::before { background: var(--ink-800); }
 
-/* «Плюшка онлайну»: без номера, оливковим */
-.steps-long li.steps-long__bonus { counter-increment: none; }
-.steps-long li.steps-long__bonus::before { content: ""; }
-.steps-long__bonus h3, .steps-long__bonus p { color: var(--terra-600); }
+/* «Плюшка онлайну»: без номера, текст від лівого краю (де цифри); заголовок — пісочний маркер #E0CCA9 */
+.steps-long li.steps-long__bonus { counter-increment: none; grid-template-columns: minmax(0, 1fr); }
+.steps-long li.steps-long__bonus::before { content: none; }
+.steps-long__bonus h3 span { padding: 0 0.15em; background: linear-gradient(transparent 55%, var(--sand-300) 55%, var(--sand-300) 95%, transparent 95%); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
