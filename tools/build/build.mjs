@@ -113,7 +113,7 @@ function footer(root) {
         <a class="logo" href="${root || "./"}" aria-label="На головну"><img class="logo__img" src="${root}assets/img/logo-bone-400.webp" width="400" height="171" alt="Dr. Prystaia — proctology"></a>
         <p style="margin-top:1rem;max-width:26rem;color:var(--muted-on-dark)">Анастасія Пристая — лікар-хірург, колопроктолог. Очні консультації в Києві, онлайн-бесіди в Telegram.</p>
         <p style="margin-top:.75rem"><a class="ig-link" href="${D.IG}" rel="noopener" target="_blank">${IG_ICON}<span class="ig-nick">@dr.anastasiia_prystaia</span></a></p>
-        <p style="margin-top:.75rem;max-width:26rem">${D.DIARY_URL ? `<a class="ig-link" href="${D.DIARY_URL}" rel="noopener" target="_blank">${TG_ICON}<span class="ig-nick">Telegram: «Щоденник проктолога»</span></a>` : `<span class="ph">[ПОСИЛАННЯ НА TELEGRAM-КАНАЛ]</span> Telegram: «Щоденник проктолога»`}<br><small style="color:var(--muted-on-dark)">Не для слабкодухих.</small></p>
+        <p style="margin-top:.75rem;max-width:26rem">${D.DIARY_URL ? `<a class="ig-link" href="${D.DIARY_URL}" rel="noopener" target="_blank">${TG_ICON}<span class="ig-nick">Telegram: «Щоденник проктолога»</span></a>` : `<span class="ph">[ПОСИЛАННЯ НА TELEGRAM-КАНАЛ]</span> Telegram: «Щоденник проктолога»`}<br><small class="tg-warn">Не для слабкодухих.</small></p>
       </div>
       <div>
         <h2>Сайт</h2>

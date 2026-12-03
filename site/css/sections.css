@@ -672,6 +672,9 @@ input[type="range"]:focus-visible { outline: 3px solid var(--lime-500); outline-
 .hero .hero__meta .ig-nick { color: var(--ink-800); font-weight: 600; text-decoration: none; }
 .hero .hero__meta .ig-link:hover .ig-nick { text-decoration: underline; }
 .hero .hero__tg-note { font-size: inherit; font-style: italic; color: var(--muted-on-light); }
+/* «Не для слабкодухих» — її голос (теракотовий курсив) з пісочним маркером, ніби підкреслено від руки */
+.hero .hero__tg-note, .tg-warn { font-style: italic; font-weight: 600; color: var(--voice); padding: 0 .2em; background: linear-gradient(176deg, transparent 52%, rgb(212 181 116 / .55) 54%, rgb(212 181 116 / .55) 90%, transparent 92%); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.site-footer .tg-warn { color: var(--lime-500); background: linear-gradient(176deg, transparent 52%, rgb(212 181 116 / .22) 54%, rgb(212 181 116 / .22) 90%, transparent 92%); }
 
 /* ---------- Геро: однаковий відступ між усіма блоками (заголовок, абзаци, цитата, кнопки, контакти) ---------- */
 .hero { --hero-gap: clamp(1.5rem, 1.2rem + 0.8vw, 2rem); }
