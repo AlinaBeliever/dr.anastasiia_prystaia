@@ -704,3 +704,13 @@ input[type="range"]:focus-visible { outline: 3px solid var(--lime-500); outline-
 .steps-long li.steps-long__bonus { counter-increment: none; grid-template-columns: minmax(0, 1fr); }
 .steps-long li.steps-long__bonus::before { content: none; }
 .steps-long__bonus h3 span { padding: 0 0.15em; background: linear-gradient(transparent 55%, var(--sand-300) 55%, var(--sand-300) 95%, transparent 95%); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+
+/* ---------- Геро на телефоні й планшеті: заголовок → фото → решта тексту ---------- */
+@media (max-width: 899.98px) {
+  .hero .hero__grid { row-gap: 0; }
+  .hero .hero__copy { display: contents; }
+  .hero .hero__copy > * { max-width: 46rem; }
+  .hero #hero-title { order: 1; }
+  .hero .hero__figure { order: 2; margin-top: var(--hero-gap); }
+  .hero .hero__copy > :not(#hero-title) { order: 3; }
+}
