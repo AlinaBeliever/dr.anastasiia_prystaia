@@ -569,7 +569,7 @@ input[type="range"]:focus-visible { outline: 3px solid var(--lime-500); outline-
 @media (min-width: 640px) { .webinar-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1000px) { .webinar-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .wcard { display: grid; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; }
-.wcard__poster img { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; object-position: top; }
+.wcard__poster img { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; object-position: top; background: var(--sand-300); }
 .wcard__body { padding: var(--sp-5); display: grid; gap: var(--sp-3); align-content: start; }
 .wcard__body h3 { font-size: var(--fs-h3); }
 .wcard__sub { font-weight: 600; color: var(--accent-text); }
@@ -683,7 +683,7 @@ input[type="range"]:focus-visible { outline: 3px solid var(--lime-500); outline-
 .or-photos { --or-gap: var(--sp-3); --or-n: 2; display: flex; gap: var(--or-gap); margin-top: var(--sp-7); overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
 .or-photos::-webkit-scrollbar { display: none; }
 .or-photos figure { flex: 0 0 calc((100% - (var(--or-n) - 1) * var(--or-gap)) / var(--or-n)); margin: 0; scroll-snap-align: start; }
-.or-photos img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: var(--r-lg); }
+.or-photos img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: var(--r-lg); background: var(--sand-300); }
 @media (min-width: 640px) { .or-photos { --or-gap: var(--sp-4); --or-n: 3; } }
 
 /* ---------- YouTube-обкладинка замість важкого плеєра ---------- */

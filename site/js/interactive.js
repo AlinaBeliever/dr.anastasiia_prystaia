@@ -238,7 +238,10 @@
   }
   function setW() { return stepW() * originals.length; }
   // якщо заїхали в копії — миттєво назад на рівно один «оригінальний ряд»: картинка та сама, стрибка не видно
+  // поки палець на стрічці або вона ще їде по інерції — нічого не чіпаємо, інакше на телефоні фото «стрибають»
+  var touching = false;
   function wrap() {
+    if (touching) return;
     var sw = setW();
     if (strip.scrollLeft >= sw - 2) {
       var snap = strip.style.scrollSnapType;
@@ -247,15 +250,41 @@
       strip.style.scrollSnapType = snap;
     }
   }
-  strip.addEventListener("scroll", function () { clearTimeout(wrapTimer); wrapTimer = setTimeout(wrap, 120); }, { passive: true });
+  function later() { clearTimeout(wrapTimer); wrapTimer = setTimeout(wrap, 400); }
+  strip.addEventListener("scroll", later, { passive: true });
+  strip.addEventListener("touchstart", function () { touching = true; clearTimeout(wrapTimer); }, { passive: true });
+  ["touchend", "touchcancel"].forEach(function (ev) {
+    strip.addEventListener(ev, function () { touching = false; later(); }, { passive: true });
+  });
   function onScreen() { var r = strip.getBoundingClientRect(); return r.bottom > 0 && r.top < window.innerHeight; }
   function step() {
-    if (mqCalm.matches || !onScreen() || Date.now() < pausedUntil || document.hidden) return;
+    if (mqCalm.matches || touching || !onScreen() || Date.now() < pausedUntil || document.hidden) return;
     wrap();
     strip.scrollTo({ left: strip.scrollLeft + stepW(), behavior: "smooth" });
   }
   ["touchstart", "pointerdown", "wheel"].forEach(function (ev) {
-    strip.addEventListener(ev, function () { pausedUntil = Date.now() + 5000; }, { passive: true });
+    strip.addEventListener(ev, function () { pausedUntil = Date.now() + 6000; }, { passive: true });
   });
   setInterval(step, 2000);
+})();
+
+// Фото з loading="lazy" на телефоні починали вантажитись лише біля самого екрана й з'являлись із запізненням.
+// Тепер почнемо завантаження заздалегідь — коли до фото лишається ~1,5 екрана.
+// Стрічку з операційної вантажимо цілком: її фото сховані збоку, і браузер сам їх не бачить.
+(function () {
+  if (!("IntersectionObserver" in window)) return;
+  function eager(img) { if (img.loading === "lazy") img.loading = "eager"; }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      if (e.target.tagName === "IMG") eager(e.target);
+      else Array.prototype.forEach.call(e.target.querySelectorAll("img"), eager);
+    });
+  }, { rootMargin: "150% 0px 150% 0px" });
+  var strip = document.querySelector(".or-photos");
+  if (strip) io.observe(strip);
+  Array.prototype.forEach.call(document.querySelectorAll('img[loading="lazy"]'), function (img) {
+    if (!strip || !strip.contains(img)) io.observe(img);
+  });
 })();
