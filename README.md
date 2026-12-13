@@ -4,7 +4,7 @@
 
 ## Адмінка (`/admin/`)
 
-Анастасія редагує сайт сама за адресою **https://<домен>/admin/** — без коду.
+Анастасія редагує сайт сама за адресою **https://proctolog-prystaia.com/admin/** — без коду.
 
 | Розділ адмінки | Що змінює на сайті | Файл |
 |---|---|---|
@@ -18,7 +18,7 @@
 Нові елементи рендеряться тими самими шаблонами (`tools/build/build.mjs`), тож завжди мають однаковий стиль.
 Прості позначки в текстах: `**жирний**`, `[текст](https://посилання)`, `[УТОЧНИТИ]` → жовта плашка.
 
-**Як це працює:** «Опублікувати» в адмінці = коміт у GitHub → Netlify запускає `node tools/build/build.mjs` → через ~1 хв сайт оновлено.
+**Як це працює:** «Опублікувати» в адмінці = коміт у GitHub → GitHub Actions (`.github/workflows/pages.yml`) запускає `node tools/build/build.mjs` і публікує `site/` на https://proctolog-prystaia.com → через ~1–2 хв сайт оновлено.
 HTML у `site/` тепер генерується: правте шаблони в `tools/build/`, а тексти — в `content/` (або через адмінку), не HTML напряму.
 
 Адмінка працює на [Sveltia CMS](https://github.com/sveltia/sveltia-cms) (сумісна з Decap), інтерфейс українською.
@@ -26,7 +26,7 @@ HTML у `site/` тепер генерується: правте шаблони �
 **Вхід за GitHub-токеном (на сайті):**
 1. GitHub → Settings → Developer settings → Personal access tokens → **Fine-grained tokens** → Generate new token.
 2. Repository access: **Only select repositories** → `dr.anastasiia_prystaia`. Permissions → Repository → **Contents: Read and write**. Термін дії — на ваш вибір (напр. 1 рік).
-3. Відкрийте `https://<домен>/admin/` → **«Увійти за допомогою токена доступу»** → вставте токен. Браузер запам'ятає вхід.
+3. Відкрийте `https://proctolog-prystaia.com/admin/` → **«Увійти за допомогою токена доступу»** → вставте токен. Браузер запам'ятає вхід.
 Анастасії потрібен власний акаунт GitHub (додайте її в репозиторій: Settings → Collaborators) і свій токен. Токен — як пароль: нікому не пересилати.
 
 **Перевірка на своєму Mac (без GitHub і без інтернет-публікації):**

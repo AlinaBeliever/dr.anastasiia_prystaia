@@ -1,5 +1,5 @@
 // Дані й тексти сайту. Усе — з її матеріалів; чого немає — [ПЛЕЙСХОЛДЕР].
-export const SITE = "https://dr-prystaia.example"; // ЗАМІНИТИ на реальний домен
+export const SITE = "https://proctolog-prystaia.com";
 export const IG = "https://instagram.com/dr.anastasiia_prystaia";
 // Вміст, який редагується з адмінки (/admin/), лежить у content/*.json
 import fs from "node:fs";

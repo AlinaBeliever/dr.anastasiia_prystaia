@@ -3,7 +3,7 @@
 // поряд з Instagram додано адресу сайту. Не редагувати без відома лікарки
 // (прибрано службовий напис шаблону «Додайте основний текст» у п. 7).
 const link = (u) => `<a href="${u}" rel="noopener" target="_blank">${u}</a>`;
-const WEB = link("https://alinabeliever.github.io/dr.anastasiia_prystaia/site/"); // ЗАМІНИТИ, коли буде власний домен
+const WEB = link("https://proctolog-prystaia.com/");
 const SHOP = link("https://www.instagram.com/prystaia.online");
 const MAIL = `<a href="mailto:proctology.team@gmail.com">proctology.team@gmail.com</a>`;
 const p = (...a) => a.map((x) => `<p>${x}</p>`).join("\n");
