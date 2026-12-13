@@ -614,13 +614,15 @@ ${B.waitlist.enabled !== false ? `
         <p style="margin-top:.75rem">Прооперовані пацієнти приходять безкоштовно і без черги. Дякую, що чекаєте!</p>
         <p style="margin-top:.75rem;font-size:var(--fs-sm)">Я іноді хворію — і тоді консультація може відмінитись. Але я обов'язково виділю додатковий день, щоб вам допомогти.</p>
       </div>
-      <form class="form" data-form data-tg="${Buffer.from(D.TG_HANDLE).toString("base64")}" novalidate>
+      <form class="form" name="waitlist" method="POST" data-netlify="true" netlify-honeypot="company" data-form data-tg="${Buffer.from(D.TG_HANDLE).toString("base64")}" novalidate>
+        <input type="hidden" name="form-name" value="waitlist">
+        <p hidden><label>Не заповнюйте це поле: <input name="company" tabindex="-1" autocomplete="off"></label></p>
         <div class="field"><label for="f-name">Ім'я</label><input id="f-name" name="name" type="text" autocomplete="given-name" required aria-describedby="f-name-err"><span class="err" id="f-name-err" aria-live="polite"></span></div>
         <div class="field"><label for="f-contact">Телефон або Telegram <span class="hint">— як вам зручніше відповісти</span></label><input id="f-contact" name="contact" type="text" autocomplete="tel" required aria-describedby="f-contact-err"><span class="err" id="f-contact-err" aria-live="polite"></span></div>
         <div class="field"><label for="f-kind">Що вас цікавить</label><select id="f-kind" name="kind"><option>Очна консультація</option><option>Онлайн-бесіда</option><option>Лист очікування</option><option>Поки не знаю</option></select></div>
-        <p class="small">Будь ласка, не пишіть тут діагнози й подробиці симптомів — це для особистої розмови. Після натискання відкриється Telegram із готовим повідомленням асистенту — вам лишиться натиснути «Надіслати».</p>
-        <div class="field"><label class="consent"><input type="checkbox" name="consent" value="yes" required aria-describedby="f-consent-err"><span>Я погоджуюсь передати ці дані асистенту в Telegram для зворотного зв'язку. <a href="dokumenty/#privacy">Політика конфіденційності</a></span></label><span class="err" id="f-consent-err" aria-live="polite"></span></div>
-        <button class="btn" type="submit">Написати асистенту в Telegram</button>
+        <p class="small">Будь ласка, не пишіть тут діагнози й подробиці симптомів — це для особистої розмови. Заявка надійде на пошту, і з вами зв’яжуться за вказаним контактом.</p>
+        <div class="field"><label class="consent"><input type="checkbox" name="consent" value="yes" required aria-describedby="f-consent-err"><span>Я погоджуюсь на обробку цих даних для зворотного зв'язку. <a href="dokumenty/#privacy">Політика конфіденційності</a></span></label><span class="err" id="f-consent-err" aria-live="polite"></span></div>
+        <button class="btn" type="submit">Надіслати заявку</button>
         <div class="form__status" data-form-status role="status" hidden></div>
       </form>
     </div>` : ""}

@@ -3,12 +3,13 @@
   publish = "site"
   command = "node tools/build/build.mjs"
 
-# ПРОТОТИП: поки Анастасія не погодила публікацію (фото, тексти), не пускаємо пошуковики.
-# Перед публічним запуском ВИДАЛИТИ цей блок [[headers]] з X-Robots-Tag.
+[build.environment]
+  NODE_VERSION = "22"
+
+# Безпечні заголовки для всього сайту (сайт відкритий для пошуковиків)
 [[headers]]
   for = "/*"
   [headers.values]
-    X-Robots-Tag = "noindex, nofollow"
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "camera=(), microphone=(), geolocation=()"

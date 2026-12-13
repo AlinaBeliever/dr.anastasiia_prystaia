@@ -1,8 +1,8 @@
-# Адмінка сайту (Sveltia CMS, формат конфігурації Decap). Кожне збереження = коміт у GitHub → Netlify перезбирає сайт (~1 хв).
+# Адмінка сайту (Sveltia CMS, формат конфігурації Decap). Кожне збереження = коміт у GitHub → Netlify перезбирає сайт (~1–2 хв).
 # Вхід: GitHub-токен (Sign In with Token) — див. README, розділ «Адмінка».
 backend:
   name: github
-  repo: AlinaBeliever/dr.anastasiia_prystaia
+  repo: Anprystaia/dr.anastasiia_prystaia
   branch: main
   commit_messages:
     update: "Адмінка: оновлено «{{slug}}»"
