@@ -1,0 +1,21 @@
+# Заголовки для Cloudflare Pages (ті самі, що в netlify.toml). Сам файл на сайті не віддається.
+
+# Безпечні заголовки для всього сайту (сайт відкритий для пошуковиків)
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+# Адмінка ніколи не індексується (навіть після публічного запуску)
+/admin/*
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-cache
+
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/css/*
+  Cache-Control: public, max-age=3600
+
+/js/*
+  Cache-Control: public, max-age=3600

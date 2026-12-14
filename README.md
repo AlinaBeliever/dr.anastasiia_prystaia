@@ -2,6 +2,7 @@
 
 Сайт лікарки-колопроктолога Анастасії Пристаї: **https://proctolog-prystaia.com**.
 Хостинг: Netlify (налаштування в `netlify.toml`: збірка `node tools/build/build.mjs`, публікується папка `site/`). Домен: Namecheap.
+Перенос на Cloudflare Pages: покрокова інструкція в [`CLOUDFLARE-PAGES.md`](CLOUDFLARE-PAGES.md); заголовки для Cloudflare лежать у `site/_headers`.
 
 ## Адмінка (`/admin/`)
 
