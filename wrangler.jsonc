@@ -1,0 +1,14 @@
+// Cloudflare Workers: сайт віддається як статичні файли з папки site/ (без серверного коду).
+// Перед деплоєм Cloudflare запускає збірку: node tools/build/build.mjs (див. CLOUDFLARE.md).
+{
+  "name": "dr-anastasiia-prystaia",
+  "compatibility_date": "2025-12-01",
+  "workers_dev": true,
+  "assets": {
+    "directory": "./site",
+    // неіснуюча сторінка -> site/404.html зі статусом 404
+    "not_found_handling": "404-page",
+    // /pryyom/ віддає pryyom/index.html (як на Netlify)
+    "html_handling": "auto-trailing-slash"
+  }
+}
